@@ -102,6 +102,15 @@ step "2/6 node-gyp fix"
 node "$REPO_DIR/termux-verify/fix-node-gyp.mjs" \
   || warn "could not patch node-gyp; the upstream installer will try its own way."
 
+# npm 12 (shipped with Termux's Node 26) refuses to run dependency install
+# scripts unless they are allow-listed, and prints:
+#   npm warn install-scripts   node-pty@... (install: node-gyp rebuild)
+#   npm warn install-scripts   koffi@... (install: node ./cnoke.cjs ...)
+# Without those scripts node-pty and koffi have no binary and the agent's
+# terminal tool fails on the phone. Allow them for this user (idempotent).
+NATIVE_SCRIPTS="@deepseek-ai/dsh-subprocess-local,koffi,node-pty,protobufjs"
+npm config set allow-scripts "$NATIVE_SCRIPTS" --location=user >/dev/null 2>&1 || true
+
 step "3/6 dsh ${DSH_VERSION} (lilyco-42/dsh-termux installer, commit ${LILYCO_SHA:0:7})"
 rm -rf "$WORK_DIR" && mkdir -p "$WORK_DIR"
 curl -fsSL "$LILYCO_URL" | tar -xz -C "$WORK_DIR" || die "could not download the installer from $LILYCO_URL"
@@ -132,6 +141,31 @@ elif has_dsh; then
   warn "repository's patches are applied below instead."
 else
   die "the upstream installer failed before installing dsh. Send the messages above."
+fi
+
+# Native modules: verify they load, and rebuild them with the scripts allowed if
+# the install skipped them. This runs BEFORE the patches because reinstalling dsh
+# would overwrite patched files.
+DSH_PKG="$(npm root -g)/@deepseek-ai/dsh/package.json"
+native_ok() {
+  node -e '
+    const { createRequire } = require("node:module");
+    const req = createRequire(process.argv[1]);
+    for (const name of ["node-pty", "koffi"]) {
+      try { req(name); } catch (error) { console.log(name + ": " + String(error.message).split("\n")[0]); process.exit(1); }
+    }
+  ' "$DSH_PKG" 2>&1
+}
+if [ -f "$DSH_PKG" ]; then
+  if native_ok; then
+    echo "    node-pty and koffi load correctly."
+  else
+    warn "node-pty/koffi are missing or broken; rebuilding them with install scripts allowed..."
+    export CFLAGS="--target=${DSH_NDK_TARGET:-aarch64-unknown-linux-android30}"
+    export CXXFLAGS="$CFLAGS"
+    npm install -g --allow-scripts="$NATIVE_SCRIPTS" "@deepseek-ai/dsh@${DSH_VERSION}" \
+      || warn "rebuilding node-pty/koffi failed; the terminal tool may not work."
+  fi
 fi
 
 step "4/6 pnpm (used by dsh to install plugins)"

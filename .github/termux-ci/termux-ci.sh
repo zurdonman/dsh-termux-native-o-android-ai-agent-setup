@@ -251,10 +251,17 @@ else
   export DEEPSEEK_API_KEY=sk-ci-dummy
   export DSH_VERSION
   say "=== STEP: install-termux.sh (this is the long one) ==="
-  if (cd "$REPO" && timeout 9000 bash install-termux.sh < /dev/null 2>&1 | tee -a "$LOG"); then
+  # No subshell around the pipe: PIPESTATUS is what tells us the installer's own
+  # exit code (tee always returns 0, which hid a failed install in an earlier run).
+  ( cd "$REPO" || exit 1
+    timeout 9000 bash install-termux.sh < /dev/null 2>&1 > "$CI_DIR/installer.log"
+    echo "installer rc=$?" > "$CI_DIR/installer.rc" )
+  cat "$CI_DIR/installer.log" >> "$LOG"
+  installer_rc=$(sed -n 's/^installer rc=//p' "$CI_DIR/installer.rc" 2>/dev/null)
+  if [ "${installer_rc:-1}" = "0" ]; then
     record installer PASS "install-termux.sh rc=0"
   else
-    record installer FAIL "install-termux.sh non-zero (see ci.log)"
+    record installer FAIL "install-termux.sh rc=${installer_rc:-unknown} (see installer.log)"
   fi
 
   run_step dsh-version 120 dsh --version
@@ -263,7 +270,8 @@ else
   ( cd "$HOME" && nohup dsh web --no-open > "$CI_DIR/web.log" 2>&1 & echo $! > "$CI_DIR/web.pid" )
   code=000
   for _ in $(seq 1 90); do
-    code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3080/ 2>/dev/null || echo 000)
+    code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3080/ 2>/dev/null)
+    [ -z "$code" ] && code=000
     [ "$code" != "000" ] && break
     sleep 5
   done

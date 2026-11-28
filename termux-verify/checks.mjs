@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { link, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { nodeBin } from './node-bin.mjs';
 
 const dshPkg = process.argv[2];
 const dshRoot = dirname(dshPkg);
@@ -116,7 +117,7 @@ await check('hardlink-semantics', async () => {
 // stays in sync with termux-verify/patch-dsh.mjs.
 await check('dsh-patches', () => {
   const script = fileURLToPath(new URL('./patch-dsh.mjs', import.meta.url));
-  const res = spawnSync(process.execPath, [script, '--check', '--json', '--root', dshRoot], {
+  const res = spawnSync(nodeBin(), [script, '--check', '--json', '--root', dshRoot], {
     encoding: 'utf8',
     timeout: 60000,
   });

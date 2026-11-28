@@ -34,6 +34,7 @@ collect_logs() {
   adb shell "run-as $PKG cat $HOME_T/ci/summary.txt" > "$OUT/termux-summary.txt" 2>/dev/null || true
   adb shell "run-as $PKG cat $HOME_T/ci/web.log" > "$OUT/web.log" 2>/dev/null || true
   adb shell "run-as $PKG cat $HOME_T/ci/npm.log" > "$OUT/npm.log" 2>/dev/null || true
+  adb shell "run-as $PKG cat $HOME_T/ci/installer.log" > "$OUT/installer.log" 2>/dev/null || true
   [ -s "$OUT/termux-summary.txt" ] && cat "$OUT/termux-summary.txt" >> "$OUT/summary.txt"
 }
 

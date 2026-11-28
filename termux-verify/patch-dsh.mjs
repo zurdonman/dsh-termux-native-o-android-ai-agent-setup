@@ -47,6 +47,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
+import { nodeBin } from "./node-bin.mjs";
 
 const MARK = {
   session: "termux-session-publish",
@@ -60,7 +61,7 @@ class PatchError extends Error {}
 /* ------------------------------------------------------------------ args --- */
 
 function parseArgs(argv) {
-  const opts = { check: false, json: false, quiet: false, root: "", node: process.execPath };
+  const opts = { check: false, json: false, quiet: false, root: "", node: "" };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--check") opts.check = true;
@@ -345,13 +346,45 @@ function patchShebang(src, nodeBin) {
 
 /* ------------------------------------------------------------ verification --- */
 
+let checkFlagSupported;
+
+/**
+ * Parse `src` as an ES module without executing it.
+ *
+ * `node --check <file>` is the fast path, but it is not always available:
+ * on Android process.execPath is the linker (see node-bin.mjs), and some Node
+ * builds reject the flag. The fallback parses with vm.SourceTextModule under
+ * --experimental-vm-modules, which only compiles and never runs the module.
+ */
 function syntaxCheck(src, label) {
-  // `.mjs` so node parses it as an ES module, exactly like dsh will.
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dsh-patch-"));
   const file = path.join(dir, "check.mjs");
+  const node = nodeBin();
   try {
     fs.writeFileSync(file, src);
-    execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
+
+    if (checkFlagSupported === undefined) {
+      try {
+        execFileSync(node, ["--check", "--input-type=module"], { input: "export const ok = 1;\n", stdio: "pipe" });
+        checkFlagSupported = true;
+      } catch {
+        checkFlagSupported = false;
+      }
+    }
+
+    if (checkFlagSupported) {
+      execFileSync(node, ["--check", file], { stdio: "pipe" });
+      return;
+    }
+
+    const parser = path.join(dir, "parse.mjs");
+    fs.writeFileSync(
+      parser,
+      `import { SourceTextModule } from "node:vm";\n` +
+        `import { readFileSync } from "node:fs";\n` +
+        `new SourceTextModule(readFileSync(process.argv[2], "utf8"));\n`,
+    );
+    execFileSync(node, ["--experimental-vm-modules", "--no-warnings", parser, file], { stdio: "pipe" });
   } catch (error) {
     const detail = (error.stderr?.toString() || error.message || "").trim().split("\n")[0];
     throw new PatchError(`${label}: patched file is not valid JavaScript (${detail})`);
@@ -384,6 +417,7 @@ const EXPECTATIONS = {
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   const dshRoot = resolveDshRoot(opts);
+  if (!opts.node) opts.node = nodeBin();
   const dshPkg = JSON.parse(readText(path.join(dshRoot, "package.json")));
   const targets = [
     { name: "session", pkg: "dsh-session-persistence-jsonl", file: resolveModuleFile(dshRoot, "dsh-session-persistence-jsonl"), patch: patchSession, expect: EXPECTATIONS.session, optional: false },

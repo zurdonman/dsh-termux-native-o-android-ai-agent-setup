@@ -110,6 +110,35 @@ CANNOT LINK EXECUTABLE "curl": cannot locate symbol "SSL_set_quic_tls_early_data
 instala después y verifica que `curl` y `node` arrancan (reinstalando
 `libc++`/`openssl`/`libcurl` si no).
 
+## Dos hallazgos más, del emulador Android
+
+**1. npm 12 no ejecuta los scripts de instalación de las dependencias**
+
+El `nodejs` de Termux hoy es Node 26.13.1 con npm 12.2.3. Ese npm pide una
+lista blanca:
+
+```
+npm warn install-scripts   node-pty@1.2.0-beta.15 (install: node scripts/prebuild.js || node-gyp rebuild)
+npm warn install-scripts   koffi@3.1.1 (install: node ./cnoke.cjs -P . -D src/koffi --prebuild --release)
+npm warn install-scripts Run `npm install -g --allow-scripts=...` to allow these scripts once
+```
+
+Resultado: el instalador "termina bien", pero `node-pty` y `koffi` no tienen
+binario y la terminal del agente no funciona. `install-termux.sh` ahora fija
+`npm config set allow-scripts` antes de instalar y, si los módulos no cargan,
+reinstala con `--allow-scripts=` (y vuelve a parchear después, porque reinstalar
+sobrescribe los parches).
+
+**2. En Android, `process.execPath` es el *linker*, no `node`**
+
+`termux-exec` relanza cada proceso a través del linker dinámico, así que Node
+informa `/system/bin/linker64` como `process.execPath`. Lanzar eso con flags de
+Node falla con mensajes como `error: expected absolute path: "--check"`. Por eso
+`termux-verify/node-bin.mjs` resuelve el binario real (`$NODE_BIN`, `argv[0]`,
+`$PREFIX/bin/node`, `node` en `PATH`) y se usa tanto para comprobar sintaxis como
+para escribir el *shebang* de `dsh`. Sin esto, el shebang podía acabar apuntando
+al linker.
+
 ## Cómo evitar que vuelva a pasar
 
 - No instalar `latest` a ciegas: fijar `DSH_VERSION` y subirla a mano tras pasar

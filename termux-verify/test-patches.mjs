@@ -38,6 +38,7 @@ import path from "node:path";
 import os from "node:os";
 import { execFileSync, spawnSync } from "node:child_process";
 import { pathToFileURL, fileURLToPath } from "node:url";
+import { nodeBin } from "./node-bin.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PATCHER = path.join(HERE, "patch-dsh.mjs");
@@ -171,7 +172,7 @@ function patchVersion(version, workRoot) {
     const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
     if (pkg.version !== version) result.problems.push(`dsh tarball reports ${pkg.version}, expected ${version}`);
 
-    const apply = spawnSync(process.execPath, [PATCHER, "--root", root, "--json"], { encoding: "utf8" });
+    const apply = spawnSync(nodeBin(), [PATCHER, "--root", root, "--json"], { encoding: "utf8" });
     const applied = JSON.parse(apply.stdout || "{}");
     if (apply.status !== 0) {
       const errors = (applied.results ?? []).filter((r) => r.status === "error");
@@ -181,7 +182,7 @@ function patchVersion(version, workRoot) {
     }
     result.patch = "ok";
 
-    const again = spawnSync(process.execPath, [PATCHER, "--root", root, "--check", "--json"], { encoding: "utf8" });
+    const again = spawnSync(nodeBin(), [PATCHER, "--root", root, "--check", "--json"], { encoding: "utf8" });
     if (again.status !== 0) {
       result.problems.push("--check failed after patching (not idempotent)");
       return result;
@@ -213,7 +214,7 @@ async function functionalTest(version, workRoot) {
       maxBuffer: 64 * 1024 * 1024,
     });
     const dshRoot = path.join(dir, "node_modules", "@deepseek-ai", "dsh");
-    const patch = spawnSync(process.execPath, [PATCHER, "--root", dshRoot, "--json"], { encoding: "utf8" });
+    const patch = spawnSync(nodeBin(), [PATCHER, "--root", dshRoot, "--json"], { encoding: "utf8" });
     if (patch.status !== 0) throw new Error(`patcher failed: ${patch.stdout || patch.stderr}`);
 
     const probe = path.join(dir, "probe.mjs");
@@ -243,7 +244,7 @@ if (res.operation !== "create" || text !== "termux ok\\n") throw new Error("unex
 console.log("CREATE_OK");
 `,
     );
-    const res = spawnSync(process.execPath, [probe], { encoding: "utf8", timeout: 120000 });
+    const res = spawnSync(nodeBin(), [probe], { encoding: "utf8", timeout: 120000 });
     if (res.status !== 0) throw new Error((res.stderr || res.stdout || "").toString().trim().split("\n").slice(-3).join(" | "));
     out.status = "ok";
     out.detail = "new file created with link() failing EACCES";
