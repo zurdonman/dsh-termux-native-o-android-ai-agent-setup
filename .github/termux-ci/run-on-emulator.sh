@@ -33,6 +33,7 @@ collect_logs() {
   adb shell "run-as $PKG cat $HOME_T/ci/ci.log" > "$OUT/ci.log" 2>/dev/null || true
   adb shell "run-as $PKG cat $HOME_T/ci/summary.txt" > "$OUT/termux-summary.txt" 2>/dev/null || true
   adb shell "run-as $PKG cat $HOME_T/ci/web.log" > "$OUT/web.log" 2>/dev/null || true
+  adb shell "run-as $PKG cat $HOME_T/ci/npm.log" > "$OUT/npm.log" 2>/dev/null || true
   [ -s "$OUT/termux-summary.txt" ] && cat "$OUT/termux-summary.txt" >> "$OUT/summary.txt"
 }
 
@@ -74,7 +75,9 @@ adb shell "run-as $PKG sh -c 'cat > $HOME_T/ci/termux-ci.sh'" < .github/termux-c
 note "running termux-ci.sh $MODE inside Termux"
 
 # ---------- run ----------
-adb shell "run-as $PKG $PREFIX_T/bin/bash $HOME_T/ci/termux-ci.sh '$MODE' '$REPO_URL' '$ABI' '$BRANCH'"
+# stdin from /dev/null: adb shell leaves it half-open and anything that reads it
+# (dpkg asking about a config file) blocks the job until the timeout.
+adb shell "run-as $PKG $PREFIX_T/bin/bash $HOME_T/ci/termux-ci.sh '$MODE' '$REPO_URL' '$ABI' '$BRANCH'" < /dev/null
 rc=$?
 note "termux-ci.sh exit code: $rc"
 
