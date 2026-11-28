@@ -1,0 +1,18 @@
+[host 12:24:02] mode=patch abi=x86_64 repo=zurdonman/dsh-termux-native-o-android-ai-agent-setup@arena/d8ed6281-dsh-termux-native-o-android-ai
+[host 12:24:02] device: 14 (sdk 34), abi x86_64
+[host 12:24:02] installing Termux
+[host 12:24:09] waiting for the Termux bootstrap (first launch extracts it)
+[host 12:24:19] bootstrap ready after 20s
+[host 12:24:19] running termux-ci.sh patch inside Termux
+termux-ci mode=patch Sat Nov 28 12:24:19 UTC 2026
+uname: Linux localhost 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 #1 SMP PREEMPT Mon Apr 17 20:50:58 UTC 2023 x86_64 Android
+android: 14 sdk=34 abi=x86_64 (emulator abi=x86_64)
+termux prefix: /data/data/com.termux/files/usr
+=== STEP: pkg-update (12:24:19 UTC) ===
+=== STEP: pkg-base (12:24:50 UTC) ===
+CANNOT LINK EXECUTABLE "node": cannot locate symbol "_ZNSt6__ndk113__hash_memoryEPKvm" referenced by "/data/data/com.termux/files/usr/bin/node"...
+CANNOT LINK EXECUTABLE "/data/data/com.termux/files/usr/bin/node": cannot locate symbol "_ZNSt6__ndk113__hash_memoryEPKvm" referenced by "/data/data/com.termux/files/usr/bin/node"...
+node:  npm: 
+=== STEP: fetch repo (https://codeload.github.com/zurdonman/dsh-termux-native-o-android-ai-agent-setup/tar.gz/refs/heads/arena/d8ed6281-dsh-termux-native-o-android-ai) ===
+[host 12:25:05] termux-ci.sh exit code: 1
+[host 12:25:05] there are failing steps (see summary.txt / ci.log)
