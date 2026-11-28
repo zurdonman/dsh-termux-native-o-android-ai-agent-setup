@@ -74,7 +74,7 @@ adb shell "run-as $PKG sh -c 'cat > $HOME_T/ci/termux-ci.sh'" < .github/termux-c
 note "running termux-ci.sh $MODE inside Termux"
 
 # ---------- run ----------
-adb shell "run-as $PKG $PREFIX_T/bin/bash $HOME_T/ci/termux-ci.sh '$MODE' '$REPO_URL' '$ABI'"
+adb shell "run-as $PKG $PREFIX_T/bin/bash $HOME_T/ci/termux-ci.sh '$MODE' '$REPO_URL' '$ABI' '$BRANCH'"
 rc=$?
 note "termux-ci.sh exit code: $rc"
 

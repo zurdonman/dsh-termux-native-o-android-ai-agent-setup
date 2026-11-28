@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Runs INSIDE the Termux app on an Android emulator, as the com.termux uid.
 #
-#   termux-ci.sh <mode> <repo-tarball-url> <abi>
+#   termux-ci.sh <mode> <repo-tarball-url> <abi> [branch]
 #     mode = patch   download dsh without compiling native modules, apply
 #                    termux-verify/patch-dsh.mjs inside Android, then create a
 #                    file through dsh's fs service (real EACCES on link(2)).
@@ -27,6 +27,7 @@ fi
 MODE="${1:?usage: termux-ci.sh <patch|full> <repo-tarball-url> [abi]}"
 REPO_URL="${2:?usage: termux-ci.sh <patch|full> <repo-tarball-url> [abi]}"
 ABI="${3:-aarch64}"
+BRANCH="${4:-main}"
 DSH_VERSION="${DSH_VERSION:-0.2.2-rc.5}"
 
 CI_DIR=$HOME/ci
@@ -54,16 +55,43 @@ say "android: $(/system/bin/getprop ro.build.version.release 2>/dev/null) sdk=$(
 say "termux prefix: $PREFIX"
 
 run_step pkg-update pkg update -y
-run_step pkg-base pkg install -y curl git tar nodejs || { say "cannot continue without nodejs"; exit 1; }
+# Upgrade BEFORE installing anything: on a fresh Termux, installing first leaves
+# binaries linked against the old libc++/openssl and they cannot start
+# ("CANNOT LINK EXECUTABLE curl: cannot locate symbol SSL_set_quic_...").
+run_step pkg-upgrade pkg upgrade -y
+run_step pkg-base pkg install -y curl git tar
+run_step pkg-node pkg install -y nodejs
+if ! node -v >/dev/null 2>&1; then
+  say "node is installed but broken; reinstalling libc++ and nodejs"
+  run_step pkg-node-repair bash -c "pkg install -y --reinstall libc++ nodejs"
+fi
+node -v >> "$LOG" 2>&1 || { say "node still broken:"; node -v 2>&1 | tee -a "$LOG"; record node-broken FAIL "node cannot run (libc++ mismatch)"; exit 1; }
 say "node: $(node -v) npm: $(npm -v)"
 
 say "=== STEP: fetch repo ($REPO_URL) ==="
 rm -rf "$REPO"; mkdir -p "$REPO"
-if curl -fsSL "$REPO_URL" -o "$CI_DIR/repo.tgz" >> "$LOG" 2>&1 \
-   && tar -xzf "$CI_DIR/repo.tgz" -C "$REPO" --strip-components=1 >> "$LOG" 2>&1; then
+fetched=0
+for attempt in 1 2 3; do
+  say "curl attempt $attempt"
+  if curl -fsSL --retry 2 --max-time 120 "$REPO_URL" -o "$CI_DIR/repo.tgz" >> "$LOG" 2>&1 \
+     && tar -xzf "$CI_DIR/repo.tgz" -C "$REPO" --strip-components=1 >> "$LOG" 2>&1; then
+    fetched=1; break
+  fi
+  say "curl attempt $attempt failed: $(tail -n 2 "$LOG" | tr '\n' ' ')"
+  sleep 5
+done
+if [ "$fetched" -ne 1 ]; then
+  say "tarball download failed, trying git clone (needs git, uses github.com)"
+  SLUG="${REPO_URL#https://codeload.github.com/}"; SLUG="${SLUG%/tar.gz*}"
+  rm -rf "$REPO"; mkdir -p "$REPO"
+  if git clone --depth 1 --branch "$BRANCH" "https://github.com/${SLUG}.git" "$REPO" >> "$LOG" 2>&1; then
+    fetched=1
+  fi
+fi
+if [ "$fetched" -eq 1 ]; then
   record repo-fetch PASS "branch tarball"
 else
-  record repo-fetch FAIL "could not download $REPO_URL"
+  record repo-fetch FAIL "could not download $REPO_URL (see ci.log)"
   exit 1
 fi
 

@@ -61,11 +61,26 @@ if [ ! -d /data/data/com.termux ]; then
 fi
 
 step "1/6 Base packages"
-pkg install -y git curl tar || die "pkg install failed (see messages above)."
+# Order matters on a fresh Termux: upgrading after installing leaves binaries
+# linked against the old libc++/openssl ("CANNOT LINK EXECUTABLE ... cannot
+# locate symbol"), which breaks curl and node. Upgrade first, then install.
+pkg update -y || warn "pkg update failed; continuing with the current package lists."
 pkg upgrade -y || die "pkg upgrade failed (see messages above)."
 # nodejs: dsh 0.2.2 requires Node >= 24.9.0 and Termux ships 24/26. python is
 # needed by node-gyp for the native modules.
-pkg install -y nodejs python || die "pkg install nodejs python failed."
+pkg install -y git curl tar nodejs python || die "pkg install failed (see messages above)."
+for dep in curl node; do
+  if command -v "$dep" >/dev/null 2>&1 && ! "$dep" --version >/dev/null 2>&1; then
+    warn "$dep cannot run (stale libc++/openssl); reinstalling the runtime libraries..."
+    pkg install -y --reinstall libc++ openssl libcurl curl nodejs || true
+    break
+  fi
+done
+for dep in curl node; do
+  command -v "$dep" >/dev/null 2>&1 || die "$dep is not installed."
+  "$dep" --version >/dev/null 2>&1 \
+    || die "$dep cannot run. Repair with: pkg upgrade -y && pkg install -y --reinstall libc++ openssl libcurl curl nodejs"
+done
 echo "    node $(node -v 2>/dev/null) npm $(npm -v 2>/dev/null)"
 
 step "2/6 node-gyp fix"
