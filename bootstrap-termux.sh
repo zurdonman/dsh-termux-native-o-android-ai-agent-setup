@@ -24,6 +24,21 @@ if [ ! -d /data/data/com.termux ]; then
   die "run this inside Termux (install it from F-Droid, not the Play Store)."
 fi
 
+# Keep the installed configuration when a package ships a new conffile, and
+# never stop to ask. On a fresh Termux, `pkg upgrade` stops at openssl.cnf
+# ("end of file on stdin at conffile prompt") in any non-interactive run, which
+# leaves openssl half-configured and breaks apt for everything after it.
+APT_CONF="${PREFIX:-/data/data/com.termux/files/usr}/etc/apt/apt.conf.d/99-termux-noninteractive"
+mkdir -p "$(dirname "$APT_CONF")" 2>/dev/null || true
+cat > "$APT_CONF" <<'APTCONF' 2>/dev/null || true
+// Written by dsh-termux-native-o-android-ai-agent-setup (install-termux.sh).
+// Do not ask about conffiles: keep what is installed.
+Dpkg::Options {
+  "--force-confdef";
+  "--force-confold";
+};
+APTCONF
+
 step "Git"
 if ! command -v git >/dev/null 2>&1; then
   pkg install -y git || die "could not install git (pkg install -y git)."

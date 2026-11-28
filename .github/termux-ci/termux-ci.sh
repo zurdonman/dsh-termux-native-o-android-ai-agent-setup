@@ -70,6 +70,21 @@ say "uname: $(uname -a)"
 say "android: $(/system/bin/getprop ro.build.version.release 2>/dev/null) sdk=$(/system/bin/getprop ro.build.version.sdk 2>/dev/null) abi=$(/system/bin/getprop ro.product.cpu.abi 2>/dev/null) (emulator abi=$ABI)"
 say "termux prefix: $PREFIX"
 
+# Keep the installed configuration when a package ships a new conffile, and
+# never stop to ask. On a fresh Termux, `pkg upgrade` stops at openssl.cnf
+# ("end of file on stdin at conffile prompt") in any non-interactive run, which
+# leaves openssl half-configured and breaks apt for everything after it.
+APT_CONF="${PREFIX:-/data/data/com.termux/files/usr}/etc/apt/apt.conf.d/99-termux-noninteractive"
+mkdir -p "$(dirname "$APT_CONF")" 2>/dev/null || true
+cat > "$APT_CONF" <<'APTCONF' 2>/dev/null || true
+// Written by dsh-termux-native-o-android-ai-agent-setup (install-termux.sh).
+// Do not ask about conffiles: keep what is installed.
+Dpkg::Options {
+  "--force-confdef";
+  "--force-confold";
+};
+APTCONF
+
 run_step pkg-update 600 pkg update -y
 # Upgrade before installing anything (see the note at the top).
 run_step pkg-upgrade 1800 pkg upgrade -y
