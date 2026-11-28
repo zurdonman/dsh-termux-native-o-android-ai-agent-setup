@@ -1,0 +1,2 @@
+[host] termux-install PASS
+[host] termux-bootstrap PASS
