@@ -262,6 +262,9 @@ else
     record installer PASS "install-termux.sh rc=0"
   else
     record installer FAIL "install-termux.sh rc=${installer_rc:-unknown} (see installer.log)"
+    # Record why, so the next run does not need a live log: disk, memory and the
+    # tail of the installer output.
+    { df -h "$PREFIX" 2>&1; echo; head -3 /proc/meminfo; echo; free -m 2>&1 | head -3; } >> "$LOG"
   fi
 
   run_step dsh-version 120 dsh --version

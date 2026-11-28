@@ -107,7 +107,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           avd-name: dshtest
-          ram-size: 4096M
+          ram-size: 6144M
           heap-size: 1024M
           emulator-boot-timeout: 900
           disable-animations: true

@@ -109,6 +109,10 @@ node "$REPO_DIR/termux-verify/fix-node-gyp.mjs" \
 # Without those scripts node-pty and koffi have no binary and the agent's
 # terminal tool fails on the phone. Allow them for this user (idempotent).
 NATIVE_SCRIPTS="@deepseek-ai/dsh-subprocess-local,koffi,node-pty,protobufjs"
+# One compile job at a time: clang with the default -j$(nproc) peaks high enough
+# to get the process killed on a 4 GB phone/emulator while koffi and sharp build.
+export MAKEFLAGS="-j${DSH_JOBS:-1}"
+export npm_config_jobs=1
 npm config set allow-scripts "$NATIVE_SCRIPTS" --location=user >/dev/null 2>&1 || true
 
 step "3/6 dsh ${DSH_VERSION} (lilyco-42/dsh-termux installer, commit ${LILYCO_SHA:0:7})"
@@ -139,8 +143,25 @@ elif has_dsh; then
   warn "the upstream installer stopped at its own patch steps (it matches dsh"
   warn "source text exactly and dsh changed). dsh itself is installed; this"
   warn "repository's patches are applied below instead."
-else
-  die "the upstream installer failed before installing dsh. Send the messages above."
+elif ! has_dsh; then
+  warn "the upstream installer failed before installing dsh."
+  warn "installing @deepseek-ai/dsh@${DSH_VERSION} directly instead..."
+  export CFLAGS="--target=${DSH_NDK_TARGET:-aarch64-unknown-linux-android30}"
+  export CXXFLAGS="$CFLAGS"
+  npm install -g --allow-scripts="$NATIVE_SCRIPTS" "@deepseek-ai/dsh@${DSH_VERSION}" \
+    || die "npm install -g @deepseek-ai/dsh@${DSH_VERSION} failed (see messages above)."
+  has_dsh || die "dsh still not installed after npm install (see messages above)."
+  # sharp has no android-arm64 prebuilt: build it against Termux's libvips, as
+  # the upstream installer's step 4 does.
+  SHARP_DIR="$(npm root -g)/@deepseek-ai/dsh/node_modules/sharp"
+  NODE_GYP_BIN="$(npm root -g)/npm/node_modules/node-gyp/bin/node-gyp.js"
+  if [ -d "$SHARP_DIR" ] && [ -f "$NODE_GYP_BIN" ] \
+     && ! compgen -G "$SHARP_DIR/src/build/Release/sharp-android-*.node" >/dev/null; then
+    echo "    building sharp against system libvips..."
+    ( cd "$SHARP_DIR" && SHARP_FORCE_GLOBAL_LIBVIPS=1 CFLAGS="$CFLAGS" CXXFLAGS="$CXXFLAGS" \
+        node "$NODE_GYP_BIN" rebuild --directory=src ) >/dev/null 2>&1 \
+      || warn "building sharp failed; image tools may not work."
+  fi
 fi
 
 # Native modules: verify they load, and rebuild them with the scripts allowed if
