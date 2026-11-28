@@ -9,17 +9,35 @@
 #   bash install-termux.sh
 #
 # Steps:
-#   1. Base packages (git, curl, tar) and pkg upgrade (fixes the cmake/libc++ mismatch).
-#   2. Runs the lilyco-42/dsh-termux installer, pinned to a commit. It asks for your
-#      DeepSeek API key (hidden input), so run this from a terminal, not a pipe.
-#   3. pnpm, which dsh uses to install plugins.
-#   4. Android fixes that the lilyco installer does not cover:
+#   1. Base packages (git, curl, tar, nodejs, python) and pkg upgrade.
+#   2. node-gyp fix. Done BEFORE the upstream installer so its own anchor-based
+#      step is skipped (see termux-verify/fix-node-gyp.mjs).
+#   3. The lilyco-42/dsh-termux installer, pinned to a commit and to a dsh
+#      version. It builds node-pty, koffi and sharp natively. It asks for your
+#      DeepSeek API key, so run this from a terminal, not a pipe.
+#      Its own patch steps (5-8) are best effort: they match upstream source
+#      text exactly and break whenever dsh changes a line. When they do, this
+#      script continues and applies this repository's patches instead.
+#   4. pnpm, which dsh uses to install plugins.
+#   5. Android fixes:
+#        - termux-verify/patch-dsh.mjs           (file publication: writes,
+#          attachments, session saves, --expose-internals shebang)
 #        - termux-verify/fix-require-builtin.sh  (dsh web does not start otherwise)
 #        - termux-verify/fix-ripgrep.sh          (glob/grep tools)
+#        - termux-verify/fix-flock.sh            (session locks)
+#        - termux-verify/fix-rename-import.sh    (belt and braces for rename())
 #        - termux-verify/fix-chatgpt-codex-dir.sh (ChatGPT plugin sign-in save)
-#   5. Self-check (termux-verify/checks.mjs).
+#   6. DeepSeek API key (only if the upstream installer did not ask for it) and
+#      the self-check in termux-verify/checks.mjs.
 #
 # Re-running is safe: every step skips work that is already done.
+#
+# Environment:
+#   DSH_VERSION     npm version of @deepseek-ai/dsh to install
+#                   (default: 0.2.2-rc.5 — the release this repo is tested against)
+#   DSH_NDK_TARGET  clang target for the native modules. Defaults to the
+#                   upstream aarch64-unknown-linux-android30 (real phones).
+#                   The Android/x86_64 emulator test sets it to x86_64.
 
 set -uo pipefail
 
@@ -27,41 +45,102 @@ REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 # Pinned lilyco-42/dsh-termux commit (main as of 2026-10-11). Change it to update.
 LILYCO_SHA="36b7cc87a03e3a45dabcdede70404370f14aa688"
 LILYCO_URL="https://codeload.github.com/lilyco-42/dsh-termux/tar.gz/${LILYCO_SHA}"
+# Pinned dsh release: upstream changes its internals between rc builds and every
+# release so far has moved a line that the patches anchor on. Override with
+# DSH_VERSION=... to try a newer one (then run the self-check).
+DSH_VERSION="${DSH_VERSION:-0.2.2-rc.5}"
 WORK_DIR="$HOME/dsh-install"
 
 step() { printf '\n\033[1;36m==> %s\033[0m\n' "$1"; }
+warn() { printf '\033[1;33mwarning:\033[0m %s\n' "$1"; }
 die() { printf '\n\033[1;31merror:\033[0m %s\n' "$1" >&2; exit 1; }
+has_dsh() { [ -f "$(npm root -g 2>/dev/null)/@deepseek-ai/dsh/package.json" ]; }
 
 if [ ! -d /data/data/com.termux ]; then
   die "this script must run inside Termux (install it from F-Droid)."
 fi
 
-step "1/5 Base packages"
+step "1/6 Base packages"
 pkg install -y git curl tar || die "pkg install failed (see messages above)."
 pkg upgrade -y || die "pkg upgrade failed (see messages above)."
+# nodejs: dsh 0.2.2 requires Node >= 24.9.0 and Termux ships 24/26. python is
+# needed by node-gyp for the native modules.
+pkg install -y nodejs python || die "pkg install nodejs python failed."
+echo "    node $(node -v 2>/dev/null) npm $(npm -v 2>/dev/null)"
 
-step "2/5 lilyco-42/dsh-termux installer (commit ${LILYCO_SHA:0:7})"
+step "2/6 node-gyp fix"
+node "$REPO_DIR/termux-verify/fix-node-gyp.mjs" \
+  || warn "could not patch node-gyp; the upstream installer will try its own way."
+
+step "3/6 dsh ${DSH_VERSION} (lilyco-42/dsh-termux installer, commit ${LILYCO_SHA:0:7})"
 rm -rf "$WORK_DIR" && mkdir -p "$WORK_DIR"
 curl -fsSL "$LILYCO_URL" | tar -xz -C "$WORK_DIR" || die "could not download the installer from $LILYCO_URL"
 INSTALLER_DIR="$(ls -d "$WORK_DIR"/dsh-termux-* 2>/dev/null | head -1)"
 [ -f "$INSTALLER_DIR/install.sh" ] || die "install.sh not found in the downloaded archive."
-(cd "$INSTALLER_DIR" && bash install.sh) || die "lilyco installer failed. Send the messages above."
+# Pin the dsh version: the upstream script installs whatever `latest` is, which
+# is how the patches below drifted in the first place.
+sed -i.bak "s|^npm install -g @deepseek-ai/dsh$|npm install -g @deepseek-ai/dsh@${DSH_VERSION}|" \
+  "$INSTALLER_DIR/install.sh"
+grep -q "@deepseek-ai/dsh@${DSH_VERSION}" "$INSTALLER_DIR/install.sh" \
+  || warn "could not pin the dsh version in the upstream installer; it will install latest."
+# Phones are arm64; the CI emulator is x86_64 and must build for its own arch.
+if [ -n "${DSH_NDK_TARGET:-}" ]; then
+  sed -i "s|^NDK_TARGET=.*|NDK_TARGET=\"${DSH_NDK_TARGET}\"|" "$INSTALLER_DIR/install.sh"
+  if grep -q "NDK_TARGET=\"${DSH_NDK_TARGET}\"" "$INSTALLER_DIR/install.sh"; then
+    echo "    native target: ${DSH_NDK_TARGET}"
+  else
+    warn "could not set NDK_TARGET=${DSH_NDK_TARGET} in the upstream installer."
+  fi
+fi
+if (cd "$INSTALLER_DIR" && bash install.sh); then
+  :
+elif has_dsh; then
+  # The upstream script runs with `set -e`: one drifted anchor in its patch
+  # steps aborts everything that comes after, including its API-key step.
+  warn "the upstream installer stopped at its own patch steps (it matches dsh"
+  warn "source text exactly and dsh changed). dsh itself is installed; this"
+  warn "repository's patches are applied below instead."
+else
+  die "the upstream installer failed before installing dsh. Send the messages above."
+fi
 
-step "3/5 pnpm (used by dsh to install plugins)"
+step "4/6 pnpm (used by dsh to install plugins)"
 if command -v pnpm >/dev/null 2>&1; then
   echo "    pnpm $(pnpm --version) already installed."
 else
   npm install -g pnpm || die "npm install -g pnpm failed."
 fi
 
-step "4/5 Android fixes (dsh web and ripgrep)"
+step "5/6 Android fixes"
+node "$REPO_DIR/termux-verify/patch-dsh.mjs" || die "patch-dsh.mjs failed (see messages above)."
 bash "$REPO_DIR/termux-verify/fix-require-builtin.sh" || die "fix-require-builtin.sh failed."
 bash "$REPO_DIR/termux-verify/fix-ripgrep.sh" || die "fix-ripgrep.sh failed."
 bash "$REPO_DIR/termux-verify/fix-flock.sh" || die "fix-flock.sh failed."
 bash "$REPO_DIR/termux-verify/fix-rename-import.sh" || die "fix-rename-import.sh failed."
 bash "$REPO_DIR/termux-verify/fix-chatgpt-codex-dir.sh" || die "fix-chatgpt-codex-dir.sh failed."
 
-step "5/5 Self-check"
+step "6/6 API key and self-check"
+RC_FILE="$HOME/.bashrc"
+if [ -z "${DEEPSEEK_API_KEY:-}" ] && ! grep -q '^export DEEPSEEK_API_KEY=' "$RC_FILE" 2>/dev/null; then
+  if [ -r /dev/tty ]; then
+    printf '    Paste your DeepSeek API key (hidden; press Enter to skip): ' > /dev/tty
+    PERSIST_KEY=""
+    IFS= read -r -s PERSIST_KEY < /dev/tty || true
+    printf '\n' > /dev/tty
+    if [ -n "$PERSIST_KEY" ]; then
+      touch "$RC_FILE"
+      grep -v '^export DEEPSEEK_API_KEY=' "$RC_FILE" > "$RC_FILE.tmp" 2>/dev/null || true
+      printf "export DEEPSEEK_API_KEY='%s'\n" "$PERSIST_KEY" >> "$RC_FILE.tmp"
+      mv "$RC_FILE.tmp" "$RC_FILE"
+      echo "    saved to $RC_FILE (restart Termux or run: source ~/.bashrc)"
+    else
+      echo "    no key given: set it later from the dsh web UI, or export DEEPSEEK_API_KEY=..."
+    fi
+  else
+    echo "    no terminal to ask for a key; set it later from the dsh web UI."
+  fi
+fi
+
 DSH_PKG="$(npm root -g)/@deepseek-ai/dsh/package.json"
 FAILS=0
 if [ -f "$DSH_PKG" ]; then

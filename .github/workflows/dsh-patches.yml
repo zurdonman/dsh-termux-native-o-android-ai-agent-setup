@@ -1,0 +1,55 @@
+name: dsh patches (Linux)
+
+# Fast regression test for termux-verify/patch-dsh.mjs on plain Linux: every
+# published dsh release is downloaded, patched and re-checked, and the latest
+# one is exercised through dsh's own fs service with link(2) forced to EACCES
+# (what Android does). No emulator, ~3 minutes.
+#
+# This is the test that would have caught the failure reported on the phone:
+# "@deepseek-ai/dsh 0.2.2-rc.1 moved the anchor, installer step 8 aborts".
+
+on:
+  push:
+    paths:
+      - "termux-verify/**"
+      - ".github/workflows/dsh-patches.yml"
+  pull_request:
+    paths:
+      - "termux-verify/**"
+      - ".github/workflows/dsh-patches.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: dsh-patches-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  matrix:
+    name: Patch matrix + functional test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Every published dsh release (>= 0.1.5)
+        run: node termux-verify/test-patches.mjs --all
+
+      - name: Functional test through dsh's fs service (link() -> EACCES)
+        run: node termux-verify/test-patches.mjs --versions "$(npm view @deepseek-ai/dsh version)" --functional
+
+      - name: Patcher is idempotent and --check works from a shell
+        run: |
+          set -e
+          D=$(mktemp -d)
+          cd "$D"
+          npm init -y >/dev/null
+          npm install @deepseek-ai/dsh@0.2.2-rc.5 --ignore-scripts --no-audit --no-fund
+          R="$D/node_modules/@deepseek-ai/dsh"
+          node "$GITHUB_WORKSPACE/termux-verify/patch-dsh.mjs" --root "$R" --check && exit 1 || true   # missing before
+          node "$GITHUB_WORKSPACE/termux-verify/patch-dsh.mjs" --root "$R"
+          node "$GITHUB_WORKSPACE/termux-verify/patch-dsh.mjs" --root "$R"          # second run: no-op
+          node "$GITHUB_WORKSPACE/termux-verify/patch-dsh.mjs" --root "$R" --check  # now complete
