@@ -54,7 +54,7 @@ El script instala todo: paquetes, `@deepseek-ai/dsh` (con el instalador de [lily
 - `patch-dsh.mjs`: arregla los tres sitios donde dsh publica ficheros con `link()` (Android lo prohíbe). Sin esto, guardar una sesión, guardar una imagen o crear un fichero nuevo falla.
 - `fix-require-builtin.sh`: sin esto, `dsh web` no arranca (`No usable native binding found for node-addon-require-builtin-android-arm64`).
 - `fix-ripgrep.sh`: sin esto, las herramientas `glob` y `grep` fallan.
-- `fix-flock.sh`, `fix-rename-import.sh`, `fix-chatgpt-codex-dir.sh`: bloqueos de sesión, `rename is not defined` y login de ChatGPT.
+- `fix-flock.sh`, `fix-rename-import.sh`, `fix-chatgpt-codex-dir.sh`: bloqueos de sesión, `rename is not defined` y `~/.codex` (lo usa la barra de cuota del plugin de ChatGPT; el login actual ya no lo necesita).
 
 ### Versión de dsh (importante)
 
@@ -188,8 +188,70 @@ El agente escribirá el código, lo ejecutará en la terminal integrada y te mos
 | `dsh web` se cierra al arrancar | Comprueba la versión de Node con `node -v`. Los proyectos de la comunidad indican **22.19+** o **24+**. Si es más antigua, ejecuta `pkg install nodejs-lts`. |
 | `flock is not supported on android-arm64` al abrir una sesión | Ejecuta `bash termux-verify/fix-flock.sh` (ya incluido en `install-termux.sh`). |
 | `rename is not defined` al crear o guardar una sesión | Ejecuta `bash termux-verify/fix-rename-import.sh` (ya incluido en `install-termux.sh`). |
-| Login de ChatGPT: vuelve a pedir iniciar sesión, o aparece `oauth.write-failed` / «no se pudo guardar localmente» | Ejecuta `bash termux-verify/fix-chatgpt-codex-dir.sh` y vuelve a iniciar sesión. Crea `~/.codex`, que el plugin necesita. |
+| Login de ChatGPT: vuelve a pedir iniciar sesión, o aparece `oauth.write-failed` / «no se pudo guardar localmente» | Solo afecta a `dsh-chatgpt-sub` **< 0.6.2**, que escribía `~/.codex/auth.json.tmp` sin crear `~/.codex`. Está arreglado en el plugin desde 0.6.2 ([issue #55](https://github.com/songoao25/dsh-chatgpt-sub/issues/55)) y desde 0.11.x el login ya no escribe ahí. Si sigues con una versión vieja: `bash termux-verify/fix-chatgpt-codex-dir.sh` y vuelve a iniciar sesión. Para el resto de fallos de login, ve a [Errores comunes](#-errores-comunes-y-qué-ejecutar). |
 | Error `403 AUTH` o «API key is invalid» con un proveedor compatible con OpenAI (p. ej. b.ai) | Revisa la base URL del proveedor: debe terminar en `/v1`. |
+
+---
+
+## 🩺 Errores comunes y qué ejecutar
+
+Tabla de bolsillo: busca el mensaje en la columna **Síntoma**, y ejecuta lo que hay en **Qué ejecutar**. Todo se lanza dentro de Termux, en `~/dsh-termux-native-o-android-ai-agent-setup` salvo donde se indique otra ruta.
+
+### Instalación, Node y Termux
+
+| Síntoma | Por qué pasa | Qué ejecutar |
+| :--- | :--- | :--- |
+| `Cannot find module '.../dsh-agent/node_modules/...'` con una ruta `~/dsh-agent/...` | Es una instalación manual vieja (de la guía anterior) que nunca se parcheó. No es el dsh de este repo y no conviene reutilizarla. | `mv ~/dsh-agent ~/dsh-agent.viejo` y arranca con `dsh web` (el dsh global, ya parcheado). |
+| `No command bash found` o `curl: (23) Failed writing body` | El entorno de Termux está a medias (paquetes rotos tras un `pkg upgrade` interrumpido). | `pkg install -y --reinstall bash curl && pkg upgrade -y`, cierra Termux del todo y vuelve a abrirlo. |
+| `CANNOT LINK EXECUTABLE ...: cannot locate symbol ...` en `node`, `curl`, `clang` o `cmake` | Hay paquetes de dos versiones distintas mezclados (típico si instalaste algo antes de `pkg upgrade`). | `pkg upgrade -y && pkg install -y --reinstall libc++ openssl libcurl curl nodejs` |
+| `end of file on stdin at conffile prompt` o `E: Internal Error, No file name for openssl:x86_64` | `pkg upgrade` se para a preguntar por `openssl.cnf` cuando no hay teclado y deja `openssl` a medio configurar. | `pkg install -y --reinstall openssl && pkg upgrade -y` |
+| `engines: node >=24.9.0`, `EBADENGINE` o `dsh web` que no arranca | Node demasiado viejo para dsh 0.2.2. | `node -v` y, si es < 24, `pkg install -y nodejs` (o `nodejs-lts`). |
+| `gyp ERR!`, `make: not found`, `clang: not found` al compilar `node-pty` | Faltan herramientas de compilación. | `pkg install -y clang make python cmake binutils pkg-config` y reinstala dsh. |
+| `npm warn install-scripts`, o `Cannot find module '.../prebuilds/android-arm64/pty.node'` | npm 12 no ejecuta los scripts de instalación de dependencias salvo que se lo permitas, así que `node-pty` se queda sin binario. | `npm install -g --allow-scripts=node-pty,protobufjs,@deepseek-ai/dsh-subprocess-local @deepseek-ai/dsh@0.2.2-rc.5 && node termux-verify/patch-dsh.mjs` |
+| `linker: error: ".../koffi/src/koffi/src/trampolines.cjs" has bad ELF magic` | `koffi` se compila con `cnoke`, que lanza `process.execPath` para ejecutar un `.cjs`; en Termux eso es el *linker* y la compilación falla, tumbando el `npm install` entero. Por eso aquí nunca se permite el script de `koffi`. | No instales `koffi` en Android (es opcional): `npm config set allow-scripts "node-pty,protobufjs,@deepseek-ai/dsh-subprocess-local"` y repite la instalación de dsh. |
+| `flock is not supported on android-arm64` al abrir sesión | Android no tiene `flock`. | `bash termux-verify/fix-flock.sh` y reinicia `dsh web`. |
+| `Could not find @vscode/ripgrep-android-arm64`, o fallan `glob`/`grep` del agente | `@vscode/ripgrep` no publica binario para Android. | `bash termux-verify/fix-ripgrep.sh` |
+| `--expose-internals is required for HMR` | Arrancaste con `npx dsh web` en vez del binario parcheado. | Usa `dsh web` (o `./start-dsh.sh`). |
+| `dsh web` no arranca porque el puerto 3080 está ocupado | Ya hay otro `dsh web` (o el de modo debug) corriendo. | `pkg install -y procps` si falta, luego `pgrep -af "dsh"` y `kill PID` del proceso viejo. |
+| `Could not load the "sharp" module` | Falta el binario wasm de sharp. | `npm install -g @img/sharp-wasm32` y reinicia `dsh web`. |
+
+### Parches de Android (los tres fallos que rompen sesiones y ficheros)
+
+| Síntoma | Por qué pasa | Qué ejecutar |
+| :--- | :--- | :--- |
+| `rename is not defined` al crear o guardar una sesión | Un instalador externo cambió `link()` por `rename()` sin añadir el `import`. | `node termux-verify/patch-dsh.mjs` y reinicia `dsh web`. |
+| `cannot write "...": EACCES: permission denied, link` o `FS_IO_ERROR` al crear un fichero | Android bloquea `link()` en `/data`; el parche de `dsh-fs-local` no está aplicado (o dsh se reinstaló y lo perdió). | `node termux-verify/patch-dsh.mjs && dsh web`. Comprueba con `node termux-verify/patch-dsh.mjs --check`. |
+| `AssertionError: patch anchor not found (0 matches)` en el paso `[8/9]`, seguido de `error: lilyco installer failed` | El instalador externo no encaja con la versión de dsh. En este repo ya no se usa ese camino: se fija `DSH_VERSION=0.2.2-rc.5` y si falla se sigue con `patch-dsh.mjs`. | `git pull && bash install-termux.sh` |
+
+Los tres se pueden comprobar de golpe con `node termux-verify/patch-dsh.mjs --check` (debe salir todo `PASS`) y con `node termux-verify/checks.mjs`.
+
+### Login de ChatGPT (plugin ChatGPT Subscription)
+
+La versión actual del plugin (`dsh-chatgpt-sub` 0.11.x) usa el login oficial *Sign in with ChatGPT*: abre una pestaña, y OpenAI devuelve la autorización a `http://127.0.0.1:<puerto>/auth/callback`, un puerto efímero que el plugin abre en el propio móvil. Casi todos los fallos vienen de ahí.
+
+| Síntoma | Por qué pasa | Qué ejecutar |
+| :--- | :--- | :--- |
+| Pulsas «Iniciar sesión con ChatGPT» y no se abre nada | Chrome bloquea el `window.open` del plugin (popup). | Permite las ventanas emergentes para `127.0.0.1` en Chrome (⋮ → Ajustes → Configuración de sitios → Ventanas emergentes) y vuelve a pulsar el botón. |
+| La pestaña se abre, autorizas, y el navegador dice que **no puede conectar con `127.0.0.1`** y el plugin se queda esperando | Estás usando la interfaz desde otro dispositivo (PC) o desde otro navegador: la autorización vuelve al `127.0.0.1` de *ese* equipo, no al del móvil. | Abre `http://127.0.0.1:3080` en el navegador **del móvil** y repite el login ahí. |
+| «Se agotó el tiempo de espera tras 5 minutos» (`oauth.timeout`) | No llegó el callback (pestaña cerrada, red lenta, autorización a medias). | Repite el login; si tu red es lenta, arranca con más margen: `DSH_CHATGPT_OAUTH_TIMEOUT_MS=600000 dsh web` (10 min). |
+| «Falló la comprobación del estado de autorización» (`oauth.invalidState`) | Pestaña vieja reutilizada, doble callback o la autorización quedó a medias. | Cierra las pestañas viejas, reinicia `dsh web` y empieza el login de cero. |
+| «Otro programa está usando el puerto … de este equipo» (`oauth.port-busy`) | Otro proceso ocupa el puerto que el plugin necesita, típicamente un `codex login` abierto a la vez. | Cierra ese proceso (`pgrep -af codex`) y reintenta el login. |
+| «El canal local de ChatGPT no arrancó» (`proxy.start-failed`) | El proxy local del plugin (127.0.0.1) no llegó a escuchar al arrancar DSH. | Reinicia `dsh web` y reintenta; si sigue, mira que no haya otro `dsh web` en el mismo puerto. |
+| «OpenAI rechazó este inicio de sesión desde la región actual» (`region-blocked`) | `auth.openai.com` rechaza la región. Las variables de proxy se leen **al arrancar** DSH. | Escribe `HTTPS_PROXY=...` (y `HTTP_PROXY`/`ALL_PROXY` si tu proxy los usa) en `~/.dsh/.env`, cierra `dsh web` del todo (`Ctrl+C`) y vuelve a arrancarlo. Refrescar la página no sirve. |
+| «No se pudo conectar con OpenAI», «error de DNS», «conexión rechazada», «red inalcanzable», `proxy-reset`, `tls` o `HTTP 4xx/5xx` | Fallo de red o del proxy justo en el intercambio del token o al leer la lista de modelos. | Comprueba red y proxy (`curl -sI https://auth.openai.com/.well-known/openid-configuration`), reinicia `dsh web` y repite. Con proxy, míralo en `~/.dsh/.env` como en la fila anterior. |
+| Dice «Conectado», pero ChatGPT no aparece en el selector de modelos | El plugin se cargó antes de tener la sesión y hay que reiniciar para registrar la ruta. | `Ctrl+C` y `dsh web` otra vez. |
+| «El inicio de sesión antiguo de Codex ya no se usa» (`state.migrated`) | Quedó un `codex-bind.json` de una versión anterior del plugin; hay que volver a conectar con SIWC. | Pulsa «Iniciar sesión con ChatGPT» de nuevo (el plugin borra el fichero viejo solo). |
+| «Has iniciado sesión, pero no se pudo guardar localmente» (`oauth.write-failed`) | Solo en versiones **< 0.6.2** del plugin: escribía `~/.codex/auth.json.tmp` sin crear `~/.codex`. Corregido upstream en 0.6.2 ([#55](https://github.com/songoao25/dsh-chatgpt-sub/issues/55)). | Actualiza el plugin (`dsh plugin --profile web add dsh-chatgpt-sub`) o, si no puedes: `bash termux-verify/fix-chatgpt-codex-dir.sh`. |
+| No salen los porcentajes de 5 h / semanal en la barra de estado | Esos datos los lee del `~/.codex/auth.json` del **Codex CLI**, no del login SIWC. Con login SIWC solo se muestran cuenta, plan y caducidad. | `bash termux-verify/fix-chatgpt-codex-dir.sh`, ejecuta `codex login` y reinicia `dsh web`. |
+
+**Cómo mirar el estado del login sin la interfaz.** La ruta `/_dsh/dsh-chatgpt-sub/...` está protegida por la sesión de DSH, así que `curl` sin cookie devuelve `authentication required`. Lo fiable son los ficheros de estado del plugin:
+
+```bash
+ls -l ~/.dsh/dsh-chatgpt-sub            # siwc-bind.json, siwc-session.json, host-id
+grep -o '"bound": *[a-z]*' ~/.dsh/dsh-chatgpt-sub/siwc-bind.json   # "bound": true = conectado
+```
+
+Si `bound` es `false` o el directorio no existe, el login no se completó: repite el flujo y, si vuelve a fallar, captura el error con el [modo debug](#-modo-debug-log-para-compartir) antes de abrir un issue.
 
 ---
 
@@ -243,13 +305,32 @@ Si `dsh-debug` no se encuentra, ejecuta directamente: `bash termux-debug/dsh-web
 
 ## 🔐 Login de ChatGPT (plugin ChatGPT Subscription)
 
-El plugin es [songoao25/dsh-chatgpt-sub](https://github.com/songoao25/dsh-chatgpt-sub). En Termux necesita `~/.codex`, que el plugin no crea. Sin ella, el login se completa en OpenAI pero no se guarda. Solución:
+El plugin es [songoao25/dsh-chatgpt-sub](https://github.com/songoao25/dsh-chatgpt-sub). Desde la versión **0.11.x** el login es el oficial *Sign in with ChatGPT* (SIWC): no hace falta `~/.codex`, ni el Codex CLI, ni una API key.
+
+**1. Instálalo o actualízalo.** Desde el móvil, lo más simple es *Plugins → Añadir plugin → `dsh-chatgpt-sub`*; por consola (necesita `pnpm`, que `install-termux.sh` ya deja instalado):
 
 ```bash
-bash termux-verify/fix-chatgpt-codex-dir.sh
+dsh plugin --profile web add dsh-chatgpt-sub   # repetirlo actualiza a la última versión
+dsh web                                        # el plugin solo carga al reiniciar DSH
 ```
 
-Después pulsa «Sign in with ChatGPT» otra vez. Este paso ya está incluido en `install-termux.sh`. Issue reportado al autor: [songoao25/dsh-chatgpt-sub#55](https://github.com/songoao25/dsh-chatgpt-sub/issues/55).
+**2. Comprueba lo que sí necesita Termux.** Un `~/.codex` con permisos correctos **solo** hace falta para la barra de 5 h / semanal, que lee el `auth.json` del Codex CLI. El login de ChatGPT no lo usa. Aun así el instalador lo deja listo (`bash termux-verify/fix-chatgpt-codex-dir.sh`):
+
+```bash
+ls -ld ~/.codex    # drwx------ ... /data/data/com.termux/files/home/.codex
+```
+
+**3. Inicia sesión desde el móvil.** Abre `http://127.0.0.1:3080` **en el navegador del propio móvil** (no desde el PC), entra en *Plugins → ChatGPT Subscription* y pulsa «Iniciar sesión con ChatGPT» (en inglés, «Sign in with ChatGPT»). Debe abrirse una pestaña de `auth.openai.com`; al autorizar, OpenAI devuelve la respuesta a un `http://127.0.0.1:<puerto>/auth/callback` que el plugin abre en el móvil, y esa pestaña muestra la página de éxito («autorización completada»). Hay 5 minutos de margen.
+
+**4. Verifica y, si falla, mira el error exacto.** Si el plugin no queda conectado, el mensaje de la interfaz o el estado guardado dicen qué pasó:
+
+```bash
+grep -o '"bound": *[a-z]*' ~/.dsh/dsh-chatgpt-sub/siwc-bind.json
+```
+
+`"bound": true` = conectado. Si es `false`, revisa qué error sale en el plugin y búscalo en la tabla de [Errores comunes](#-errores-comunes-y-qué-ejecutar): popup bloqueado, callback que vuelve a otro equipo, timeout, región no soportada o proxy son las causas habituales.
+
+**5. Antecedente upstream (ya resuelto).** El fallo antiguo `oauth.write-failed` («iniciaste sesión pero no se pudo guardar») venía de que el plugin escribía `~/.codex/auth.json.tmp` sin crear `~/.codex`. Lo reportamos en [songoao25/dsh-chatgpt-sub#55](https://github.com/songoao25/dsh-chatgpt-sub/issues/55) y el autor lo arregló en **0.6.2**; en 0.11.x ese código ni existe. Solo si te quedas clavado en una versión vieja necesitas `bash termux-verify/fix-chatgpt-codex-dir.sh` (detalle en [`docs/upstream-issue-codex-dir.md`](docs/upstream-issue-codex-dir.md)).
 
 ---
 
