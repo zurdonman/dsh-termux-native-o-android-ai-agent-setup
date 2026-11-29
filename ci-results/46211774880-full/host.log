@@ -1,0 +1,195 @@
+[host 01:36:05] mode=full abi=x86_64 repo=zurdonman/dsh-termux-native-o-android-ai-agent-setup@arena/d8ed6281-dsh-termux-native-o-android-ai
+[host 01:36:05] device: 14 (sdk 34), abi x86_64
+[host 01:36:05] installing Termux
+[host 01:36:08] waiting for the Termux bootstrap (first launch extracts it)
+[host 01:36:29] bootstrap ready after 30s
+[host 01:36:29] running termux-ci.sh full inside Termux
+termux-ci mode=full Sun Nov 29 01:36:29 UTC 2026
+uname: Linux localhost 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 #1 SMP PREEMPT Mon Apr 17 20:50:58 UTC 2023 x86_64 Android
+android: 14 sdk=34 abi=x86_64 (emulator abi=x86_64)
+termux prefix: /data/data/com.termux/files/usr
+=== STEP: pkg-update (timeout 600s, 01:36:29 UTC) ===
+=== STEP: pkg-upgrade (timeout 1800s, 01:37:00 UTC) ===
+=== STEP: pkg-base (timeout 900s, 01:37:11 UTC) ===
+=== STEP: pkg-node (timeout 900s, 01:37:14 UTC) ===
+node: v26.13.1 npm: 12.2.3
+=== STEP: fetch repo (https://codeload.github.com/zurdonman/dsh-termux-native-o-android-ai-agent-setup/tar.gz/refs/heads/arena/d8ed6281-dsh-termux-native-o-android-ai) ===
+curl attempt 1
+=== STEP: install-termux.sh (this is the long one) ===
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn install-scripts 1 package had install scripts blocked because they are not covered by allowScripts:
+npm warn install-scripts   koffi@3.1.1 (install: node ./cnoke.cjs -P . -D src/koffi --prebuild --release)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=koffi` to allow these scripts once, or `npm config set allow-scripts=koffi --location=user` to allow them for all global installs.
+gyp info it worked if it ends with ok
+gyp info using node-gyp@13.0.0
+gyp info using node@26.13.1 | android | x64
+gyp info chdir src
+gyp info find Python using Python version 3.14.10 found at "/data/data/com.termux/files/usr/bin/python3"
+gyp info spawn /data/data/com.termux/files/usr/bin/python3
+gyp info spawn args [
+gyp info spawn args '/data/data/com.termux/files/usr/lib/node_modules/npm/node_modules/node-gyp/gyp/gyp_main.py',
+gyp info spawn args 'binding.gyp',
+gyp info spawn args '-f',
+gyp info spawn args 'make',
+gyp info spawn args '-I',
+gyp info spawn args '/data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/sharp/src/build/config.gypi',
+gyp info spawn args '-I',
+gyp info spawn args '/data/data/com.termux/files/usr/lib/node_modules/npm/node_modules/node-gyp/addon.gypi',
+gyp info spawn args '-I',
+gyp info spawn args '/data/data/com.termux/files/usr/include/node/common.gypi',
+gyp info spawn args '-Dlibrary=shared_library',
+gyp info spawn args '-Dvisibility=default',
+gyp info spawn args '-Dnode_root_dir=/data/data/com.termux/files/usr',
+gyp info spawn args '-Dnode_gyp_dir=/data/data/com.termux/files/usr/lib/node_modules/npm/node_modules/node-gyp',
+gyp info spawn args '-Dnode_lib_file=/data/data/com.termux/files/usr/$(Configuration)/node.lib',
+gyp info spawn args '-Dmodule_root_dir=/data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/sharp/src',
+gyp info spawn args '-Dnode_engine=v8',
+gyp info spawn args '--depth=.',
+gyp info spawn args '--no-parallel',
+gyp info spawn args '--generator-output',
+gyp info spawn args 'build',
+gyp info spawn args '-Goutput_dir=.'
+gyp info spawn args ]
+gyp info spawn make
+gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build', '--jobs', 1 ]
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+gyp info ok 
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+AssertionError: patch anchor not found (0 matches); dsh may have changed
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn install-scripts 1 package had install scripts blocked because they are not covered by allowScripts:
+npm warn install-scripts   pnpm@12.23.0 (preinstall: node install.js; postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=pnpm` to allow these scripts once, or `npm config set allow-scripts=pnpm --location=user` to allow them for all global installs.
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown env config "jobs". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+=== STEP: dsh-version (timeout 120s, 01:39:47 UTC) ===
+=== STEP: dsh web ===
+dsh web: http://127.0.0.1:3080/?token=bilg6SvUwScIRq_D4dI2YNn4P2fT63uAi7HCcu2ReAU
+=== STEP: checks.mjs ===
+node-version PASS v26.13.1 platform=android arch=x64
+node-engine PASS requires >=24.9.0, running v26.13.1
+node-pty-spawn PASS PTY_OK
+koffi-libc-call PASS absent on Android (expected; fix-flock.sh covers locking)
+sharp-render PASS png_bytes=94
+ripgrep-resolve PASS /data/data/com.termux/files/usr/lib/node_modules/@vscode/ripgrep-android-x64/bin/rg
+ripgrep-run PASS ripgrep 16.0.0
+hardlink-semantics PASS link() refused (EACCES): rename fallback required
+dsh-patches PASS session, attachment, fs-local, shebang OK (dsh 0.2.2-rc.5)
+fs-create-file PASS new file created and read back
+=== DONE Sun Nov 29 01:39:59 UTC 2026 ===
+--- summary ---
+[pkg-update] PASS rc=0
+[pkg-upgrade] PASS rc=0
+[pkg-base] PASS rc=0
+[pkg-node] PASS rc=0
+[node-ok] PASS v26.13.1
+[repo-fetch] PASS branch tarball
+[install-adaptation] INFO NDK target aarch64 -> x86_64 (emulator only, not a phone test)
+[installer] PASS install-termux.sh rc=0
+[dsh-version] PASS rc=0
+[dsh-web] PASS http=401 on 127.0.0.1:3080
+node-version PASS v26.13.1 platform=android arch=x64
+node-engine PASS requires >=24.9.0, running v26.13.1
+node-pty-spawn PASS PTY_OK
+koffi-libc-call PASS absent on Android (expected; fix-flock.sh covers locking)
+sharp-render PASS png_bytes=94
+ripgrep-resolve PASS /data/data/com.termux/files/usr/lib/node_modules/@vscode/ripgrep-android-x64/bin/rg
+ripgrep-run PASS ripgrep 16.0.0
+hardlink-semantics PASS link() refused (EACCES): rename fallback required
+dsh-patches PASS session, attachment, fs-local, shebang OK (dsh 0.2.2-rc.5)
+fs-create-file PASS new file created and read back
+[host 01:39:59] termux-ci.sh exit code: 0
