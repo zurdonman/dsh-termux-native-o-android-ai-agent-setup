@@ -1,0 +1,20 @@
+[pkg-update] PASS rc=0
+[pkg-upgrade] PASS rc=0
+[pkg-base] PASS rc=0
+[pkg-node] PASS rc=0
+[node-ok] PASS v26.13.1
+[repo-fetch] PASS branch tarball
+[install-adaptation] INFO NDK target aarch64 -> x86_64 (emulator only, not a phone test)
+[installer] PASS install-termux.sh rc=0
+[dsh-version] PASS rc=0
+[dsh-web] PASS http=401 on 127.0.0.1:3080
+node-version PASS v26.13.1 platform=android arch=x64
+node-engine PASS requires >=24.9.0, running v26.13.1
+node-pty-spawn PASS PTY_OK
+koffi-libc-call PASS absent on Android (expected; fix-flock.sh covers locking)
+sharp-render PASS png_bytes=94
+ripgrep-resolve PASS /data/data/com.termux/files/usr/lib/node_modules/@vscode/ripgrep-android-x64/bin/rg
+ripgrep-run PASS ripgrep 16.0.0
+hardlink-semantics PASS link() refused (EACCES): rename fallback required
+dsh-patches PASS session, attachment, fs-local, shebang OK (dsh 0.2.2-rc.5)
+fs-create-file PASS new file created and read back
