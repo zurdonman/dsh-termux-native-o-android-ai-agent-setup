@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
-# Creates ~/.codex, which the ChatGPT Subscription plugin needs to save the sign-in.
+# Creates ~/.codex with mode 0700.
 #
-# Why: dsh-chatgpt-sub writes ~/.codex/auth.json.tmp and renames it to auth.json.
-# It does not create the folder. On Termux ~/.codex does not exist, so the write
-# fails with ENOENT after the browser login succeeds. The plugin then reports
-# "oauth.write-failed" ("Signed in, but it could not be saved locally") and
-# unbinds, so DSH asks you to sign in again.
+# Why it still matters on Termux:
+#   * dsh-chatgpt-sub 0.11+ authenticates with the official "Sign in with ChatGPT"
+#     flow and no longer writes ~/.codex/auth.json, so the login itself does not
+#     need this directory.
+#   * The 5-hour / weekly quota bar does: it reads the Codex CLI login at
+#     ~/.codex/auth.json, which only exists after `codex login`. Creating the
+#     directory up front keeps that read (and an old plugin) from failing.
+#
+# Historic bug, fixed upstream in dsh-chatgpt-sub 0.6.2 (issue #55): versions
+# before 0.6.2 wrote ~/.codex/auth.json.tmp and renamed it to auth.json without
+# creating the folder. On Termux ~/.codex does not exist, so the write failed
+# with ENOENT after a successful browser login and the plugin reported
+# "oauth.write-failed" ("Signed in, but it could not be saved locally").
 #
 # Idempotent: safe to run many times. Does not touch auth.json if it exists.
 #

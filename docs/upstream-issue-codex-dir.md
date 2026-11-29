@@ -1,4 +1,12 @@
-# Issue for songoao25/dsh-chatgpt-sub (draft)
+# Issue for songoao25/dsh-chatgpt-sub (filed, fixed upstream)
+
+> **Status: fixed.** Filed as [songoao25/dsh-chatgpt-sub#55](https://github.com/songoao25/dsh-chatgpt-sub/issues/55)
+> and closed by the author; the `mkdirSync` fix shipped in **0.6.2** (PR #56).
+> From **0.11.x** the plugin authenticates with the official *Sign in with ChatGPT*
+> flow and no longer writes `~/.codex/auth.json` at all, so this bug cannot happen.
+> The text below is kept as the historical report. On Termux `~/.codex` is still
+> created by `termux-verify/fix-chatgpt-codex-dir.sh`, but only for the 5-hour /
+> weekly quota bar, which reads the Codex CLI login.
 
 Use this text to open a **Bug report** at https://github.com/songoao25/dsh-chatgpt-sub/issues/new?template=bug_report.yml
 Title: `[Bug]: Sign-in succeeds in browser but is not saved when ~/.codex does not exist`
