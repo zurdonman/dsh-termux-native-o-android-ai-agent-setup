@@ -108,7 +108,13 @@ node "$REPO_DIR/termux-verify/fix-node-gyp.mjs" \
 #   npm warn install-scripts   koffi@... (install: node ./cnoke.cjs ...)
 # Without those scripts node-pty and koffi have no binary and the agent's
 # terminal tool fails on the phone. Allow them for this user (idempotent).
-NATIVE_SCRIPTS="@deepseek-ai/dsh-subprocess-local,koffi,node-pty,protobufjs"
+# node-pty is the one that matters (the agent's terminal). koffi is left out on
+# purpose: koffi 3.x builds through cnoke, which spawns `process.execPath` to run
+# a .cjs script, and on Android process.execPath is the dynamic linker, so the
+# build dies with `linker: error: ".../trampolines.cjs" has bad ELF magic` and
+# takes the whole npm install down with it. termux-verify/fix-flock.sh covers the
+# locking feature koffi would provide.
+NATIVE_SCRIPTS="node-pty,@deepseek-ai/dsh-subprocess-local,protobufjs"
 # One compile job at a time: clang with the default -j$(nproc) peaks high enough
 # to get the process killed on a 4 GB phone/emulator while koffi and sharp build.
 export MAKEFLAGS="-j${DSH_JOBS:-1}"
@@ -172,9 +178,8 @@ native_ok() {
   node -e '
     const { createRequire } = require("node:module");
     const req = createRequire(process.argv[1]);
-    for (const name of ["node-pty", "koffi"]) {
-      try { req(name); } catch (error) { console.log(name + ": " + String(error.message).split("\n")[0]); process.exit(1); }
-    }
+    try { req("node-pty"); } catch (error) { console.log("node-pty: " + String(error.message).split("\n")[0]); process.exit(1); }
+    try { req("koffi"); } catch { console.log("koffi: not available on Android (optional)"); }
   ' "$DSH_PKG" 2>&1
 }
 if [ -f "$DSH_PKG" ]; then

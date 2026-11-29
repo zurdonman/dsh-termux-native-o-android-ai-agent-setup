@@ -64,7 +64,17 @@ await check('node-pty-spawn', () => new Promise((resolve, reject) => {
 }));
 
 await check('koffi-libc-call', () => {
-  const koffi = req('koffi');
+  let koffi;
+  try {
+    koffi = req('koffi');
+  } catch (error) {
+    // koffi 3.x cannot be built on Android: cnoke spawns process.execPath to run
+    // a .cjs file, and on Termux process.execPath is the dynamic linker
+    // ("has bad ELF magic"). It is not required to boot dsh; termux-verify/
+    // fix-flock.sh replaces the only feature dsh used it for (session locking).
+    if (process.platform === 'android') return 'absent on Android (expected; fix-flock.sh covers locking)';
+    throw error;
+  }
   const libc = koffi.load(process.platform === 'android' ? 'libc.so' : 'libc.so.6');
   const strlen = libc.func('size_t strlen(const char *s)');
   const n = strlen('abcd');
