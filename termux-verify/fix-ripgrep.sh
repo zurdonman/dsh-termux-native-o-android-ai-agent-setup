@@ -17,7 +17,11 @@ set -eu
 PREFIX_DIR="${PREFIX:-/data/data/com.termux/files/usr}"
 RG_BIN="${RG_BIN:-$PREFIX_DIR/bin/rg}"
 GLOBAL_NM="${DSH_GLOBAL_NM:-$(npm root -g)}"
-SHIM="$GLOBAL_NM/@vscode/ripgrep-android-arm64"
+# @vscode/ripgrep builds the package name from process.platform + process.arch,
+# so the shim must match the device: android-arm64 on phones, android-x64 on
+# x86_64 Termux (emulators, Chromebooks).
+ARCH="$(node -p 'process.arch' 2>/dev/null || echo arm64)"
+SHIM="$GLOBAL_NM/@vscode/ripgrep-android-$ARCH"
 
 if [ ! -x "$RG_BIN" ]; then
   echo "ripgrep not found at $RG_BIN, installing it with pkg..."
@@ -26,9 +30,9 @@ fi
 [ -x "$RG_BIN" ] || { echo "error: $RG_BIN still missing after pkg install ripgrep"; exit 1; }
 
 mkdir -p "$SHIM/bin"
-printf '%s\n' '{"name":"@vscode/ripgrep-android-arm64","version":"1.18.0","description":"Local shim: runs Termux ripgrep (termux-verify/fix-ripgrep.sh)","main":"bin/rg"}' > "$SHIM/package.json"
+printf '%s\n' "{\"name\":\"@vscode/ripgrep-android-$ARCH\",\"version\":\"1.18.0\",\"description\":\"Local shim: runs Termux ripgrep (termux-verify/fix-ripgrep.sh)\",\"main\":\"bin/rg\"}" > "$SHIM/package.json"
 printf '#!/data/data/com.termux/files/usr/bin/sh\nexec "%s" "$@"\n' "$RG_BIN" > "$SHIM/bin/rg"
 chmod +x "$SHIM/bin/rg"
 
-echo "shim written: $SHIM -> $RG_BIN"
+echo "shim written: $SHIM -> $RG_BIN (android-$ARCH)"
 "$SHIM/bin/rg" --version | head -1

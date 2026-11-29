@@ -1,0 +1,11 @@
+[pkg-update] PASS rc=0
+[pkg-upgrade] PASS rc=0
+[pkg-base] PASS rc=0
+[pkg-node] PASS rc=0
+[node-ok] PASS v26.13.1
+[repo-fetch] PASS branch tarball
+[install-adaptation] INFO NDK target aarch64 -> x86_64 (emulator only, not a phone test)
+[installer] FAIL install-termux.sh rc=1 (see installer.log)
+[dsh-version] FAIL rc=127
+[dsh-web] FAIL no HTTP after 450s
+[checks] FAIL dsh package.json not found

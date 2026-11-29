@@ -1,0 +1,22 @@
+[host] termux-install PASS
+[host] termux-bootstrap PASS
+[pkg-update] PASS rc=0
+[pkg-upgrade] PASS rc=0
+[pkg-base] PASS rc=0
+[pkg-node] PASS rc=0
+[node-ok] PASS v26.13.1
+[repo-fetch] PASS branch tarball
+[install-adaptation] INFO NDK target aarch64 -> x86_64 (emulator only, not a phone test)
+[installer] PASS install-termux.sh rc=0
+[dsh-version] PASS rc=0
+[dsh-web] PASS http=000000 on 127.0.0.1:3080
+node-version PASS v26.13.1 platform=android arch=x64
+node-engine PASS requires >=24.9.0, running v26.13.1
+node-pty-spawn FAIL Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/android-x64: Error: Cannot find module './prebuilds/android-x64/pty.node'
+koffi-libc-call FAIL Cannot find the native Koffi module; did you bundle it correctly?
+sharp-render PASS png_bytes=94
+ripgrep-resolve FAIL Could not find @vscode/ripgrep-android-x64. Ensure optionalDependencies are installed for this platform (android-x64).
+ripgrep-run FAIL rgPath unavailable (see ripgrep-resolve)
+hardlink-semantics PASS link() refused (EACCES): rename fallback required
+dsh-patches FAIL session: session: patched file is not valid JavaScript (error: expected absolute path: "--check"); attachment: attachment: patched file is not valid JavaScript (error: expected absolute path: "--check"); fsLocal: fsLocal: patched file is not valid JavaScript (error: expected absolute path: "--check"); shebang: shebang: patched file is not valid JavaScript (error: expected absolute path: "--check")
+fs-create-file FAIL cannot write "created.txt": EACCES: permission denied, link '/data/data/com.termux/files/usr/tmp/dsh-check-fs-0b94QK/.created.txt.11160.2744e709-9709-4e75-a8d8-b40e3a5f7214.tmpdir/created.txt.tmp' -> '/data/data/com.termux/files/usr/tmp/dsh-check-fs-0b94QK/created.txt'

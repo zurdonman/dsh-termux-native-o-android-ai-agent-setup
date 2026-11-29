@@ -1,0 +1,16 @@
+[host] termux-install PASS
+[host] termux-bootstrap PASS
+[pkg-update] PASS rc=0
+[pkg-upgrade] PASS rc=0
+[pkg-base] PASS rc=0
+[pkg-node] PASS rc=0
+[node-ok] PASS v26.13.1
+[repo-fetch] PASS branch tarball
+[install-adaptation] INFO NDK target aarch64 -> x86_64 (emulator only, not a phone test)
+[npm-install] PASS fs-local, attachment-local, session-persistence-jsonl
+[dsh-tarball] PASS 0.2.2-rc.5
+[patch-dsh] PASS dsh 0.2.2-rc.5
+[patch-check] PASS all markers present
+[hardlink-blocked] PASS Android refuses link(2) with EACCES
+[fs-create-file] PASS new file created through dsh-fs-local on Android
+[control-unpatched] PASS unpatched dsh fails with FS_IO_ERROR (as reported on the phone)

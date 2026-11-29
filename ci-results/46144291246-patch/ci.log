@@ -1,0 +1,304 @@
+termux-ci mode=patch Sat Nov 28 12:24:19 UTC 2026
+uname: Linux localhost 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 #1 SMP PREEMPT Mon Apr 17 20:50:58 UTC 2023 x86_64 Android
+android: 14 sdk=34 abi=x86_64 (emulator abi=x86_64)
+termux prefix: /data/data/com.termux/files/usr
+=== STEP: pkg-update (12:24:19 UTC) ===
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Testing the available mirrors:
+[*] (10) https://packages-cf.termux.dev/apt/termux-main: ok
+[*] (1) https://linux.domainesia.com/applications/termux/termux-main: ok
+[*] (1) https://termux.niranjan.co/termux-main: ok
+[*] (1) https://mirror.bardia.tech/termux/termux-main: bad
+[*] (1) https://mirrors.saswata.cc/termux/termux-main: bad
+[*] (1) https://mirrors.ravidwivedi.in/termux/termux-main: ok
+[*] (1) https://mirror.textcord.xyz/termux/termux-main: ok
+[*] (1) https://mirrors.krnk.org/apt/termux/termux-main: ok
+[*] (1) https://mirror.rinarin.dev/termux/termux-main: ok
+[*] (1) https://mirror.jeonnam.school/termux/termux-main: ok
+[*] (1) https://mirrors.nguyenhoang.cloud/termux/termux-main: ok
+[*] (1) https://mirrors.cbrx.io/apt/termux/termux-main: ok
+[*] (1) https://tmx.xvx.my.id/apt/termux-main: ok
+[*] (1) https://mirror.albony.in/termux/termux-main: ok
+[*] (1) https://mirror.twds.com.tw/termux/termux-main: ok
+[*] (1) https://mirror.nevacloud.com/applications/termux/termux-main: ok
+[*] (1) https://mirror.meowsmp.net/termux/termux-main: bad
+[*] (1) https://mirror.freedif.org/termux/termux-main: ok
+[*] (1) https://mirrors.in.sahilister.net/termux/termux-main/: ok
+[*] (1) https://mirror.iscas.ac.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.sau.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.sdu.edu.cn/termux/termux-main: ok
+[*] (1) https://mirrors.aliyun.com/termux/termux-main: ok
+[*] (1) https://mirrors.cernet.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.cqupt.edu.cn/termux/termux-main: bad
+[*] (1) https://mirrors.sustech.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.bfsu.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.pku.edu.cn/termux/termux-main/: ok
+[*] (1) https://mirrors.hust.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.tuna.tsinghua.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirror.sjtu.edu.cn/termux/termux-main/: ok
+[*] (1) https://mirror.nyist.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.ustc.edu.cn/termux/termux-main: ok
+[*] (1) https://mirrors.zju.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.nju.edu.cn/termux/apt/termux-main: ok
+[*] (4) https://grimler.se/termux/termux-main: ok
+[*] (1) https://mirror.polido.pt/termux/termux-main: bad
+[*] (1) https://termux.3san.dev/termux/termux-main: ok
+[*] (1) https://mirrors.medzik.dev/termux/termux-main: bad
+[*] (1) https://mirror.accum.se/mirror/termux.dev/termux-main: ok
+[*] (1) https://mirror.mwt.me/termux/main: ok
+[*] (1) https://ro.mirror.flokinet.net/termux/termux-main: ok
+[*] (1) https://md.mirrors.hacktegic.com/termux/termux-main: bad
+[*] (1) https://is.mirror.flokinet.net/termux/termux-main: bad
+[*] (1) https://mirror.termux.dev/termux-main: bad
+[*] (1) https://termux.mentality.rip/termux-main: bad
+[*] (1) https://nl.mirror.flokinet.net/termux/termux-main: bad
+[*] (1) https://termux.cdn.lumito.net/termux-main: bad
+[*] (1) https://mirror.leitecastro.com/termux/termux-main: ok
+[*] (1) https://mirror.bouwhuis.network/termux/termux-main: ok
+[*] (1) https://termux.librehat.com/apt/termux-main: ok
+[*] (1) https://mirror.autkin.net/termux/termux-main: ok
+[*] (1) https://mirror.sunred.org/termux/termux-main: ok
+[*] (1) https://packages.termux.dev/apt/termux-main: ok
+[*] (1) https://ftp.agdsn.de/termux/termux-main: ok
+[*] (1) https://ftp.fau.de/termux/termux-main: ok
+[*] (1) https://mirrors.cfe.re/termux/termux-main: bad
+[*] (1) https://mirrors.de.sahilister.net/termux/termux-main: ok
+[*] (1) https://gnlug.org/pub/termux/termux-main: ok
+[*] (1) https://mirror.mwt.me/termux/main: ok
+[*] (1) https://mirror.quantum5.ca/termux/termux-main: ok
+[*] (1) https://mirrors.utermux.dev/termux/termux-main: ok
+[*] (1) https://plug-mirror.rcac.purdue.edu/termux/termux-main: ok
+[*] (1) https://mirror.vern.cc/termux/termux-main: bad
+[*] (1) https://dl.kcubeterm.com/termux-main: bad
+[*] (1) https://termux.danyael.xyz/termux/termux-main: ok
+[*] (1) https://mirror.csclub.uwaterloo.ca/termux/termux-main: ok
+[*] (1) https://mirror.fcix.net/termux/termux-main: ok
+[*] (1) https://mirrors.middlendian.com/termux/termux-main: ok
+[*] (1) https://repository.su/termux/termux-main/: ok
+[*] (1) http://mirror.mephi.ru/termux/termux-main: ok
+Picking mirror: (47) /data/data/com.termux/files/usr/etc/termux/mirrors/europe/ro.mirror.flokinet.net
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 https://ro.mirror.flokinet.net/termux/termux-main stable InRelease [14.0 kB]
+Get:2 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 Packages [591 kB]
+Fetched 605 kB in 3s (205 kB/s)
+Reading package lists...
+Building dependency tree...
+74 packages can be upgraded. Run 'apt list --upgradable' to see them.
+[pkg-update] PASS rc=0
+=== STEP: pkg-base (12:24:50 UTC) ===
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://ro.mirror.flokinet.net/termux/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://ro.mirror.flokinet.net/termux/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+74 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+The following additional packages will be installed:
+  attr c-ares krb5 ldns libacl libcurl libdb libedit libexpat libffi libicu
+  libngtcp2 libresolv-wrapper libsqlite npm openssh openssh-sftp-server
+  termux-auth
+Suggested packages:
+  perl clang make pkg-config python termux-services
+The following NEW packages will be installed:
+  attr c-ares git krb5 ldns libacl libdb libedit libexpat libffi libicu
+  libngtcp2 libresolv-wrapper libsqlite nodejs npm openssh openssh-sftp-server
+  termux-auth
+The following packages will be upgraded:
+  curl libcurl tar
+3 upgraded, 19 newly installed, 0 to remove and 71 not upgraded.
+Need to get 34.6 MB of archives.
+After this operation, 166 MB of additional disk space will be used.
+Get:1 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libngtcp2 x86_64 1.26.0 [193 kB]
+Get:2 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libcurl x86_64 8.23.0 [1085 kB]
+Get:3 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 curl x86_64 8.23.0 [254 kB]
+Get:4 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 attr x86_64 2.6.0 [56.9 kB]
+Get:5 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libacl x86_64 2.4.0 [126 kB]
+Get:6 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 tar x86_64 1.35-3 [360 kB]
+Get:7 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 c-ares x86_64 1.34.9 [211 kB]
+Get:8 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libexpat x86_64 2.11.0 [113 kB]
+Get:9 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 git x86_64 2.56.1 [4655 kB]
+Get:10 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libresolv-wrapper x86_64 1.1.8 [11.9 kB]
+Get:11 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libdb x86_64 18.1.40-6 [535 kB]
+Get:12 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 krb5 x86_64 1.22.3 [964 kB]
+Get:13 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 ldns x86_64 1.9.2 [317 kB]
+Get:14 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libedit x86_64 20260512-3.1-0 [84.1 kB]
+Get:15 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libffi x86_64 3.8.2 [39.4 kB]
+Get:16 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libicu x86_64 79.1 [10.4 MB]
+Get:17 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 libsqlite x86_64 3.54.1-1 [815 kB]
+Get:18 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 nodejs x86_64 26.13.1 [11.2 MB]
+Get:19 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 npm all 12.2.3 [2073 kB]
+Get:20 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 openssh-sftp-server x86_64 10.6p2 [58.4 kB]
+Get:21 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 termux-auth x86_64 1.5.0-1 [7112 B]
+Get:22 https://ro.mirror.flokinet.net/termux/termux-main stable/main x86_64 openssh x86_64 10.6p2 [1012 kB]
+Fetched 34.6 MB in 5s (7468 kB/s)
+Selecting previously unselected package libngtcp2.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4473 files and directories currently installed.)
+Preparing to unpack .../libngtcp2_1.26.0_x86%5f64.deb ...
+Unpacking libngtcp2 (1.26.0) ...
+Setting up libngtcp2 (1.26.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4491 files and directories currently installed.)
+Preparing to unpack .../libcurl_8.23.0_x86%5f64.deb ...
+Unpacking libcurl (8.23.0) over (8.12.1) ...
+Setting up libcurl (8.23.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4514 files and directories currently installed.)
+Preparing to unpack .../curl_8.23.0_x86%5f64.deb ...
+Unpacking curl (8.23.0) over (8.12.1) ...
+Setting up curl (8.23.0) ...
+Selecting previously unselected package attr.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4514 files and directories currently installed.)
+Preparing to unpack .../attr_2.6.0_x86%5f64.deb ...
+Unpacking attr (2.6.0) ...
+Setting up attr (2.6.0) ...
+Selecting previously unselected package libacl.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4542 files and directories currently installed.)
+Preparing to unpack .../libacl_2.4.0_x86%5f64.deb ...
+Unpacking libacl (2.4.0) ...
+Setting up libacl (2.4.0) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4607 files and directories currently installed.)
+Preparing to unpack .../tar_1.35-3_x86%5f64.deb ...
+Unpacking tar (1.35-3) over (1.35) ...
+Setting up tar (1.35-3) ...
+Selecting previously unselected package c-ares.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4607 files and directories currently installed.)
+Preparing to unpack .../00-c-ares_1.34.9_x86%5f64.deb ...
+Unpacking c-ares (1.34.9) ...
+Selecting previously unselected package libexpat.
+Preparing to unpack .../01-libexpat_2.11.0_x86%5f64.deb ...
+Unpacking libexpat (2.11.0) ...
+Selecting previously unselected package git.
+Preparing to unpack .../02-git_2.56.1_x86%5f64.deb ...
+Unpacking git (2.56.1) ...
+Selecting previously unselected package libresolv-wrapper.
+Preparing to unpack .../03-libresolv-wrapper_1.1.8_x86%5f64.deb ...
+Unpacking libresolv-wrapper (1.1.8) ...
+Selecting previously unselected package libdb.
+Preparing to unpack .../04-libdb_18.1.40-6_x86%5f64.deb ...
+Unpacking libdb (18.1.40-6) ...
+Selecting previously unselected package krb5.
+Preparing to unpack .../05-krb5_1.22.3_x86%5f64.deb ...
+Unpacking krb5 (1.22.3) ...
+Selecting previously unselected package ldns.
+Preparing to unpack .../06-ldns_1.9.2_x86%5f64.deb ...
+Unpacking ldns (1.9.2) ...
+Selecting previously unselected package libedit.
+Preparing to unpack .../07-libedit_20260512-3.1-0_x86%5f64.deb ...
+Unpacking libedit (20260512-3.1-0) ...
+Selecting previously unselected package libffi.
+Preparing to unpack .../08-libffi_3.8.2_x86%5f64.deb ...
+Unpacking libffi (3.8.2) ...
+Selecting previously unselected package libicu.
+Preparing to unpack .../09-libicu_79.1_x86%5f64.deb ...
+Unpacking libicu (79.1) ...
+Selecting previously unselected package libsqlite.
+Preparing to unpack .../10-libsqlite_3.54.1-1_x86%5f64.deb ...
+Unpacking libsqlite (3.54.1-1) ...
+Selecting previously unselected package nodejs.
+Preparing to unpack .../11-nodejs_26.13.1_x86%5f64.deb ...
+Unpacking nodejs (26.13.1) ...
+Selecting previously unselected package npm.
+Preparing to unpack .../12-npm_12.2.3_all.deb ...
+Unpacking npm (12.2.3) ...
+Selecting previously unselected package openssh-sftp-server.
+Preparing to unpack .../13-openssh-sftp-server_10.6p2_x86%5f64.deb ...
+Unpacking openssh-sftp-server (10.6p2) ...
+Selecting previously unselected package termux-auth.
+Preparing to unpack .../14-termux-auth_1.5.0-1_x86%5f64.deb ...
+Unpacking termux-auth (1.5.0-1) ...
+Selecting previously unselected package openssh.
+Preparing to unpack .../15-openssh_10.6p2_x86%5f64.deb ...
+Unpacking openssh (10.6p2) ...
+Setting up libedit (20260512-3.1-0) ...
+Setting up openssh-sftp-server (10.6p2) ...
+Setting up ldns (1.9.2) ...
+Setting up libexpat (2.11.0) ...
+Setting up libicu (79.1) ...
+Setting up libsqlite (3.54.1-1) ...
+Setting up libffi (3.8.2) ...
+Setting up git (2.56.1) ...
+Setting up libresolv-wrapper (1.1.8) ...
+Setting up termux-auth (1.5.0-1) ...
+Setting up libdb (18.1.40-6) ...
+Setting up c-ares (1.34.9) ...
+Setting up nodejs (26.13.1) ...
+Setting up krb5 (1.22.3) ...
+Setting up openssh (10.6p2) ...
+Generating public/private rsa key pair.
+Your identification has been saved in /data/data/com.termux/files/usr/etc/ssh/ssh_host_rsa_key
+Your public key has been saved in /data/data/com.termux/files/usr/etc/ssh/ssh_host_rsa_key.pub
+The key fingerprint is:
+SHA256:WKSnn9nVVoTeYU5BFfztCobm32Zd340IGb99NtUtlgo u0_a192@localhost
+The key's randomart image is:
++---[RSA 3072]----+
+|        .     o=*|
+|       o      .* |
+|      . o    .+.=|
+|       =  .  ..o+|
+|      o S  =. ooo|
+|       . +E.+.+ *|
+|        +o.+ B =*|
+|          . +.*.B|
+|           ..o.o.|
++----[SHA256]-----+
+Generating public/private ecdsa key pair.
+Your identification has been saved in /data/data/com.termux/files/usr/etc/ssh/ssh_host_ecdsa_key
+Your public key has been saved in /data/data/com.termux/files/usr/etc/ssh/ssh_host_ecdsa_key.pub
+The key fingerprint is:
+SHA256:qOuVe1seREZufhGGsE2moQDKCNtKPm9B5hkvGBJzVnY u0_a192@localhost
+The key's randomart image is:
++---[ECDSA 256]---+
+|+ +o+ E o.+.o    |
+|+O . o . X.. .   |
+|=+.+  . o * .    |
+|+.* +  . =   .   |
+|.+ = .. S o .    |
+|  o o. . . .     |
+|   o. o   o      |
+|  .  o ..o .     |
+|   .o .....      |
++----[SHA256]-----+
+Generating public/private ed25519 key pair.
+Your identification has been saved in /data/data/com.termux/files/usr/etc/ssh/ssh_host_ed25519_key
+Your public key has been saved in /data/data/com.termux/files/usr/etc/ssh/ssh_host_ed25519_key.pub
+The key fingerprint is:
+SHA256:dFwsaH/I83y+WjqGLoFDsZ6DYniPmT9CKv3aRgMP3b4 u0_a192@localhost
+The key's randomart image is:
++--[ED25519 256]--+
+|         . ..    |
+|      . o....    |
+|   . . +.ooo     |
+|  o . +. .= .    |
+| . + = oS  =     |
+|. = = B .   o .  |
+| * B . + . . o.  |
+|o *.+ E . . oo.  |
+|. .*+.   o..oo.. |
++----[SHA256]-----+
+
+If you plan to use the 'ssh-agent'
+it is recommended to run it as a service.
+Run 'pkg i termux-services'
+to install the ('runit') service manager
+
+You can enable the ssh-agent service
+using 'sv-enable ssh-agent'
+You can also enable sshd to autostart
+using 'sv-enable sshd'
+Setting up npm (12.2.3) ...
+Earlier versions of npm bundled with nodejs and nodejs-lts used to set npm config foreground-scripts to true.
+This is no longer the case. If you had set this config, you might want to unset it now.
+You can do this by running: npm config delete foreground-scripts
+[pkg-base] PASS rc=0
+node:  npm: 
+=== STEP: fetch repo (https://codeload.github.com/zurdonman/dsh-termux-native-o-android-ai-agent-setup/tar.gz/refs/heads/arena/d8ed6281-dsh-termux-native-o-android-ai) ===
+CANNOT LINK EXECUTABLE "curl": cannot locate symbol "SSL_set_quic_tls_early_data_enabled" referenced by "/data/data/com.termux/files/usr/lib/libcurl.so"...
+[repo-fetch] FAIL could not download https://codeload.github.com/zurdonman/dsh-termux-native-o-android-ai-agent-setup/tar.gz/refs/heads/arena/d8ed6281-dsh-termux-native-o-android-ai

@@ -1,0 +1,101 @@
+[host 13:28:09] mode=full abi=x86_64 repo=zurdonman/dsh-termux-native-o-android-ai-agent-setup@arena/d8ed6281-dsh-termux-native-o-android-ai
+[host 13:28:09] device: 14 (sdk 34), abi x86_64
+[host 13:28:09] installing Termux
+[host 13:28:15] waiting for the Termux bootstrap (first launch extracts it)
+[host 13:28:36] bootstrap ready after 30s
+[host 13:28:36] running termux-ci.sh full inside Termux
+termux-ci mode=full Sat Nov 28 13:28:36 UTC 2026
+uname: Linux localhost 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 #1 SMP PREEMPT Mon Apr 17 20:50:58 UTC 2023 x86_64 Android
+android: 14 sdk=34 abi=x86_64 (emulator abi=x86_64)
+termux prefix: /data/data/com.termux/files/usr
+=== STEP: pkg-update (timeout 600s, 13:28:36 UTC) ===
+=== STEP: pkg-upgrade (timeout 1800s, 13:29:10 UTC) ===
+=== STEP: pkg-base (timeout 900s, 13:29:28 UTC) ===
+=== STEP: pkg-node (timeout 900s, 13:29:35 UTC) ===
+node: v26.13.1 npm: 12.2.3
+=== STEP: fetch repo (https://codeload.github.com/zurdonman/dsh-termux-native-o-android-ai-agent-setup/tar.gz/refs/heads/arena/d8ed6281-dsh-termux-native-o-android-ai) ===
+curl attempt 1
+=== STEP: install-termux.sh (this is the long one) ===
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm error code 1
+npm error path /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi
+npm error command failed
+npm error command sh -c node ./cnoke.cjs -P . -D src/koffi --prebuild --release
+npm error >> Using CMake binary: cmake
+npm error >> Node: 26.13.1
+npm error >> Toolchain: native
+npm error >> Using local node-api headers
+npm error >> Running configuration
+npm error -- The C compiler identification is Clang 21.1.8
+npm error -- The CXX compiler identification is Clang 21.1.8
+npm error -- The ASM compiler identification is Clang with GNU-like command-line
+npm error -- Found assembler: /data/data/com.termux/files/usr/bin/cc
+npm error -- Detecting C compiler ABI info
+npm error -- Detecting C compiler ABI info - done
+npm error -- Check for working C compiler: /data/data/com.termux/files/usr/bin/cc - skipped
+npm error -- Detecting C compile features
+npm error -- Detecting C compile features - done
+npm error -- Detecting CXX compiler ABI info
+npm error -- Detecting CXX compiler ABI info - done
+npm error -- Check for working CXX compiler: /data/data/com.termux/files/usr/bin/c++ - skipped
+npm error -- Detecting CXX compile features
+npm error -- Detecting CXX compile features - done
+npm error -- Performing Test use_no_finite_loops
+npm error -- Performing Test use_no_finite_loops - Success
+npm error -- Configuring done (2.2s)
+npm error -- Generating done (0.0s)
+npm error -- Build files have been written to: /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/build/koffi/android_x64/v26.13.1_native/Release
+npm error >> Running build
+npm error [1/4] Generate trampoline macros
+npm error FAILED: [code=1] trampolines/gnu.inc trampolines/armasm.inc trampolines/masm32.inc trampolines/masm64.inc /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/build/koffi/android_x64/v26.13.1_native/Release/trampolines/gnu.inc /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/build/koffi/android_x64/v26.13.1_native/Release/trampolines/armasm.inc /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/build/koffi/android_x64/v26.13.1_native/Release/trampolines/masm32.inc /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/build/koffi/android_x64/v26.13.1_native/Release/trampolines/masm64.inc 
+npm error cd /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/build/koffi/android_x64/v26.13.1_native/Release && /apex/com.android.runtime/bin/linker64 /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/src/koffi/src/trampolines.cjs /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/build/koffi/android_x64/v26.13.1_native/Release/trampolines 8192
+npm error error: "/data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/src/koffi/src/trampolines.cjs" has bad ELF magic: 23212f75
+npm error ninja: build stopped: subcommand failed.
+npm error Failed to load prebuilt binary, rebuilding from source
+npm error The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+npm error Error: Failed to run build step
+npm error     at Builder.build (/data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/cnoke.cjs:514:13)
+npm error     at async main (/data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/koffi/cnoke.cjs:769:5)
+npm error A complete log of this run can be found in: /data/data/com.termux/files/home/.npm/_logs/2026-11-28T13_30_37_032Z-debug-0.log
+
+[1;31merror:[0m the upstream installer failed before installing dsh. Send the messages above.
+=== STEP: dsh-version (timeout 120s, 13:32:24 UTC) ===
+=== STEP: dsh web ===
+nohup: failed to run command 'dsh': No such file or directory
+=== STEP: checks.mjs ===
+=== DONE Sat Nov 28 13:39:57 UTC 2026 ===
+--- summary ---
+[pkg-update] PASS rc=0
+[pkg-upgrade] PASS rc=0
+[pkg-base] PASS rc=0
+[pkg-node] PASS rc=0
+[node-ok] PASS v26.13.1
+[repo-fetch] PASS branch tarball
+[install-adaptation] INFO NDK target aarch64 -> x86_64 (emulator only, not a phone test)
+[installer] FAIL install-termux.sh rc=1 (see installer.log)
+[dsh-version] FAIL rc=127
+[dsh-web] FAIL no HTTP after 450s
+[checks] FAIL dsh package.json not found
+[host 13:39:58] termux-ci.sh exit code: 0
+[host 13:39:58] there are failing steps (see summary.txt / ci.log)

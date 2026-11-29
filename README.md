@@ -49,10 +49,22 @@ bash install-termux.sh
 
 </details>
 
-El script instala todo: paquetes, `@deepseek-ai/dsh` (con el instalador de [lilyco-42/dsh-termux](https://github.com/lilyco-42/dsh-termux), fijado a un commit), `pnpm` para los plugins, y las correcciones de Android de `termux-verify/`:
+El script instala todo: paquetes, `@deepseek-ai/dsh` (con el instalador de [lilyco-42/dsh-termux](https://github.com/lilyco-42/dsh-termux), fijado a un commit **y a una versión de dsh**), `pnpm` para los plugins, y las correcciones de Android de `termux-verify/`:
 
+- `patch-dsh.mjs`: arregla los tres sitios donde dsh publica ficheros con `link()` (Android lo prohíbe). Sin esto, guardar una sesión, guardar una imagen o crear un fichero nuevo falla.
 - `fix-require-builtin.sh`: sin esto, `dsh web` no arranca (`No usable native binding found for node-addon-require-builtin-android-arm64`).
 - `fix-ripgrep.sh`: sin esto, las herramientas `glob` y `grep` fallan.
+- `fix-flock.sh`, `fix-rename-import.sh`, `fix-chatgpt-codex-dir.sh`: bloqueos de sesión, `rename is not defined` y login de ChatGPT.
+
+### Versión de dsh (importante)
+
+Se instala **`@deepseek-ai/dsh@0.2.2-rc.5`**, no `latest`. dsh mueve líneas de su código interno en cada *release candidate*, y los parches que necesita Android se anclan a ese texto. Para probar otra versión:
+
+```bash
+DSH_VERSION=0.2.3-alpha.2 bash install-termux.sh
+```
+
+Después, comprueba que los parches siguen aplicándose: `node termux-verify/patch-dsh.mjs --check`. Si falla con `anchor not found`, esa versión cambió el código y hay que actualizar `termux-verify/patch-dsh.mjs`.
 
 Tarda bastante, porque compila módulos nativos. Pide una API key de DeepSeek en mitad del proceso; la escribes sin que se vea. **Si no tienes una, pulsa Enter sin escribir nada:** la instalación continúa y configuras tu proveedor después desde la interfaz de DSH. No lo ejecutes con un pipe (`curl ... | bash`), porque el instalador necesita el teclado. Al final, arranca la interfaz con:
 
@@ -162,6 +174,15 @@ El agente escribirá el código, lo ejecutará en la terminal integrada y te mos
 | `--expose-internals is required for HMR` | Estás usando `npx dsh web`. Usa **siempre** `./start-dsh.sh` como se indica en el Paso 4. |
 | `EACCES: permission denied` al guardar archivos | Olvidaste ejecutar `termux-setup-storage` en el Paso 1. Reinicia Termux y ejecútalo. |
 | La interfaz web no carga | Verifica que la URL sea `127.0.0.1` y no `localhost` (a veces Android resuelve mal localhost). |
+| `AssertionError: patch anchor not found (0 matches): dsh may have changed` (paso `[8/9]`, y el instalador se para en `error: lilyco installer failed`) | dsh cambió su código interno y el paso de parcheo del instalador externo ya no encaja. En esta versión del repo ya no ocurre: se fija `DSH_VERSION=0.2.2-rc.5` y, si ese instalador se para, `install-termux.sh` continúa y aplica `termux-verify/patch-dsh.mjs`. Actualiza el repo (`git pull`) y vuelve a ejecutar `bash install-termux.sh`. |
+| `rename is not defined` al crear o guardar una sesión, aunque el instalador diga «patched» | El instalador externo sustituía `link()` por `rename()` **sin añadir el `import`**, porque su ancla del `import` ya no coincide. Lo arregla `node termux-verify/patch-dsh.mjs` (incluido en `install-termux.sh`); comprueba con `node termux-verify/patch-dsh.mjs --check`. |
+| `cannot write "...": EACCES: permission denied, link` o `FS_IO_ERROR` al crear un fichero | Es el fallo que arregla `patch-dsh.mjs` en `dsh-fs-local`. Si aparece, el parche no está aplicado: `node termux-verify/patch-dsh.mjs` y reinicia `dsh web`. |
+| `linker: error: ".../koffi/src/koffi/src/trampolines.cjs" has bad ELF magic` al instalar | `koffi` se compila con `cnoke`, que lanza `process.execPath` para ejecutar un `.cjs`; en Termux `process.execPath` es el *linker*, así que la compilación falla y puede tumbar todo el `npm install`. Por eso `install-termux.sh` no permite el script de `koffi` (sí el de `node-pty`) y la función de bloqueo la cubre `fix-flock.sh`. |
+| Fallan la terminal del agente, `node-pty` o `koffi` (`Cannot find module './prebuilds/android-arm64/pty.node'`, `Cannot find the native Koffi module`), o sale `npm warn install-scripts` | npm 12 (el que trae el Node 26 de Termux) **no ejecuta los scripts de instalación de las dependencias** salvo que se lo permitas, así que `node-pty` y `koffi` se quedan sin binario. `install-termux.sh` ya hace `npm config set allow-scripts "..."` y, si los módulos no cargan, reinstala dsh con `--allow-scripts=`. A mano: `npm install -g --allow-scripts=koffi,node-pty,protobufjs,@deepseek-ai/dsh-subprocess-local @deepseek-ai/dsh@0.2.2-rc.5`, y después vuelve a aplicar los parches (`node termux-verify/patch-dsh.mjs`). |
+| `end of file on stdin at conffile prompt` (o `E: Internal Error, No file name for openssl:x86_64`) al actualizar | `pkg upgrade` se detiene a preguntar por `openssl.cnf` cuando no hay teclado (scripts, CI, mosh) y deja `openssl` a medio configurar. `install-termux.sh` y `bootstrap-termux.sh` escriben `$PREFIX/etc/apt/apt.conf.d/99-termux-noninteractive` con `--force-confdef`/`--force-confold`, así que ya no pregunta. Si te pasa a mano: `pkg install -y --reinstall openssl` y luego `pkg upgrade -y`. |
+| `CANNOT LINK EXECUTABLE ...: cannot locate symbol ...` con `curl`, `node`, `cmake` o `clang` | Mezcla de paquetes viejos y nuevos: pasa cuando se instala algo **antes** de `pkg upgrade` en un Termux recién instalado. Solución: `pkg upgrade -y` y luego `pkg install -y --reinstall libc++ openssl libcurl curl nodejs`. `install-termux.sh` hace el `pkg upgrade` primero y comprueba que `curl` y `node` arrancan. |
+| `CANNOT LINK EXECUTABLE "node": cannot locate symbol "_ZNSt6__ndk113__hash_memoryEPKvm"` | Termux tiene `node` y `libc++` de versiones distintas (pasa al instalar `nodejs` antes de `pkg upgrade`). Solución: `pkg upgrade -y && pkg install -y --reinstall libc++ nodejs`. `install-termux.sh` ya lo detecta y lo repara solo. |
+| `requires node >=24.9.0` o `EBADENGINE` al instalar dsh | dsh 0.2.2 pide Node ≥ 24.9.0. Termux trae 24/26 con `pkg install -y nodejs` (`nodejs-lts` 24.x también sirve; 22.x no). |
 | `Could not find @vscode/ripgrep-android-arm64` o fallan `glob` / `grep` del agente | `@vscode/ripgrep` no tiene binario para Android. Aplica la **corrección de ripgrep** de la sección siguiente. |
 | `gyp ERR!`, `make: not found`, `clang: not found` al instalar | Faltan herramientas de compilación para `node-pty`. Ejecuta `pkg install -y clang make python cmake binutils pkg-config` y reinstala. |
 | `dsh web` se cierra al arrancar | Comprueba la versión de Node con `node -v`. Los proyectos de la comunidad indican **22.19+** o **24+**. Si es más antigua, ejecuta `pkg install nodejs-lts`. |
@@ -169,6 +190,30 @@ El agente escribirá el código, lo ejecutará en la terminal integrada y te mos
 | `rename is not defined` al crear o guardar una sesión | Ejecuta `bash termux-verify/fix-rename-import.sh` (ya incluido en `install-termux.sh`). |
 | Login de ChatGPT: vuelve a pedir iniciar sesión, o aparece `oauth.write-failed` / «no se pudo guardar localmente» | Ejecuta `bash termux-verify/fix-chatgpt-codex-dir.sh` y vuelve a iniciar sesión. Crea `~/.codex`, que el plugin necesita. |
 | Error `403 AUTH` o «API key is invalid» con un proveedor compatible con OpenAI (p. ej. b.ai) | Revisa la base URL del proveedor: debe terminar en `/v1`. |
+
+---
+
+## 🧪 Cómo se comprueba (y cómo comprobarlo tú)
+
+Este repositorio se prueba en tres niveles; los tres están en el repo y se pueden repetir.
+
+**1. Sin móvil (Linux, ~3 min).** Descarga *todas* las versiones publicadas de dsh, aplica los parches y comprueba que el resultado es JavaScript válido, que no queda ningún `link()` en la publicación de ficheros y que cada `rename()` está importado. Con `--functional` además crea un fichero con el servicio real de dsh forzando `link()` a fallar con `EACCES`, que es lo que hace Android:
+
+```bash
+node termux-verify/test-patches.mjs --all
+node termux-verify/test-patches.mjs --versions 0.2.2-rc.5 --functional
+```
+
+**2. Android de verdad, en GitHub Actions.** El workflow [`Termux on Android emulator`](.github/workflows/termux-emulator.yml) arranca un emulador x86_64 con KVM, instala Termux dentro y ejecuta el instalador como `com.termux`:
+
+- modo `patch` (~15 min): instala dsh sin compilar módulos nativos, aplica `patch-dsh.mjs`, comprueba que el kernel de Android rechaza `link()` con `EACCES` y crea un fichero con `dsh-fs-local`. Incluye un **control**: la misma prueba sin parche debe fallar con `FS_IO_ERROR`.
+- modo `full` (lento): `install-termux.sh` completo, `dsh --version`, arranque de `dsh web` y `checks.mjs`.
+
+Los resultados quedan en `ci-results/<run>-<modo>/` (`summary.txt`, `ci.log`). El workflow se lanza a mano desde la pestaña *Actions* o al cambiar `termux-verify/` y este workflow.
+
+**3. En tu móvil.** `bash termux-verify/verify.sh` instala con `install-termux.sh`, arranca `dsh web` y deja `~/dsh-verify/report.txt` con un PASS/FAIL por paso.
+
+Qué se comprueba en `termux-verify/checks.mjs`: versión de Node frente al `engines` de dsh, `node-pty`, `koffi`, `sharp`, resolución y ejecución de `ripgrep`, semántica de `link()` en la plataforma, los cuatro parches (`node patch-dsh.mjs --check`) y la creación de un fichero nuevo con el servicio de dsh.
 
 ---
 
@@ -241,7 +286,7 @@ Hay que repetir este paso tras cada `npm install` o actualización de dsh. La pr
 | [Yuifeng2016/deepseek-harness-termux](https://github.com/Yuifeng2016/deepseek-harness-termux) (fork de mermergi) | 18 parches idempotentes (`android-fix.mjs`), shim de ripgrep, app Android opcional con instalador. | Indica probar con **0.1.7-rc.2**: sin los parches 10, 11 y 18 no arranca. |
 | [tkosub/dsh-termux-core](https://github.com/tkosub/dsh-termux-core) | Instalador `provision.sh` que aplica las correcciones y comprueba bloqueo de archivos, creación, imágenes y búsqueda. | Probado con **0.1.5-rc.1** y Android 11+. |
 | [ARSADM7/termux-deepseek-harness](https://github.com/ARSADM7/termux-deepseek-harness) | Instalador de un comando con compilación nativa y configuración automática. | Probado en Android 16 / aarch64. Indica Android 11+. |
-| [lilyco-42/dsh-termux](https://github.com/lilyco-42/dsh-termux) | `install.sh` que instala `@deepseek-ai/dsh` (sin versión fija) y aplica 7 parches: node-gyp, koffi (`android30`), sharp con libvips, shebang `--expose-internals`, y tres parches de publicación de archivos (`link()` → `rename()`) en sesiones, adjuntos y `fs-local`. | Comprobado en este entorno: los tres parches JS se aplican sin error sobre 0.2.0-rc.2 y el código resultante es sintácticamente válido. **No gestiona ripgrep**, así que `glob`/`grep` pueden seguir fallando. Requiere Android 11+. No tiene pruebas en dispositivo. |
+| [lilyco-42/dsh-termux](https://github.com/lilyco-42/dsh-termux) | `install.sh` que instala `@deepseek-ai/dsh` (sin versión fija) y aplica 7 parches: node-gyp, koffi (`android30`), sharp con libvips, shebang `--expose-internals`, y tres parches de publicación de archivos (`link()` → `rename()`) en sesiones, adjuntos y `fs-local`. | **Sus anclas se rompen con dsh ≥ 0.2.2-rc.1**: el paso 8 aborta con `patch anchor not found (0 matches): dsh may have changed` (verificado en este repo) y el paso 5 deja `rename()` sin `import`, que falla en ejecución. Este repo lo usa fijado a una versión de dsh y completa/corrige sus parches con `termux-verify/patch-dsh.mjs`. **No gestiona ripgrep**, así que `glob`/`grep` pueden seguir fallando. Requiere Android 11+. |
 
 **Importante:** los proyectos anteriores están pensados para versiones 0.1.x. La versión actual en npm es **0.2.0-rc.2**. Si quieres usar uno de ellos, instala la versión que indique su README (por ejemplo, `npm install @deepseek-ai/dsh@0.1.7-rc.2`) en lugar de `latest`.
 

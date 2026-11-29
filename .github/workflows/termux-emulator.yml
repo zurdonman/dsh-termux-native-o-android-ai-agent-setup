@@ -1,36 +1,43 @@
-name: Termux emulator test
+name: Termux on Android emulator
 
-# Boots a real Android emulator (x86_64, KVM) on a GitHub-hosted runner,
-# installs Termux inside it and runs the dsh installer there, so that the
+# Boots a real Android emulator (KVM, x86_64) on a GitHub-hosted runner,
+# installs Termux inside it and runs this repository's installer there, so the
 # result is checked on Android and not only on Linux.
 #
-# Results are committed to ci-results/<run id>/ on the same branch, so they can
-# be read through the GitHub API (job logs are not reachable from every network).
+# Modes (run in parallel):
+#   patch  installs dsh without native builds, applies termux-verify/patch-dsh.mjs
+#          and creates a file through dsh's fs service on a real Android kernel
+#          (link(2) is genuinely refused with EACCES). ~15-25 min. This catches
+#          installer drift such as "patch anchor not found (0 matches)".
+#   full   runs install-termux.sh end to end, native modules included, then
+#          `dsh --version`, `dsh web` and checks.mjs. Slow on an emulated CPU.
 #
-# Runs on manual dispatch, or when this workflow file / its scripts change on
-# the working branch. It is not part of the regular CI.
+# Results are committed to ci-results/<run id>-<mode>/ on the same branch, so
+# they can be read without job-log access.
 
 on:
   workflow_dispatch:
     inputs:
-      installer_repo:
-        description: "GitHub repo (owner/name) that contains install.sh"
-        required: false
-        default: "lilyco-42/dsh-termux"
-      installer_ref:
-        description: "Branch, tag or commit of the installer repo"
-        required: false
-        default: "main"
+      mode:
+        description: "which job to run"
+        type: choice
+        options: [both, patch, full]
+        default: both
       api_level:
         description: "Android API level of the emulator system image"
-        required: false
         default: "34"
+      dsh_version:
+        description: "@deepseek-ai/dsh version to install"
+        default: "0.2.2-rc.5"
   push:
     branches:
-      - arena/071a9cd5-dsh-termux-native-o-android-ai
+      - main
+      - arena/d8ed6281-dsh-termux-native-o-android-ai
     paths:
       - ".github/workflows/termux-emulator.yml"
       - ".github/termux-ci/**"
+      - "install-termux.sh"
+      - "termux-verify/**"
 
 concurrency:
   group: termux-emulator-${{ github.ref }}
@@ -39,32 +46,45 @@ concurrency:
 env:
   TERMUX_APK_URL: "https://github.com/termux/termux-app/releases/download/v0.118.3/termux-app_v0.118.3+github-debug_x86_64.apk"
   EMULATOR_ABI: "x86_64"
-  INSTALLER_REPO: ${{ inputs.installer_repo || 'lilyco-42/dsh-termux' }}
-  INSTALLER_REF: ${{ inputs.installer_ref || 'main' }}
-  API_LEVEL: ${{ inputs.api_level || '34' }}
+  API_LEVEL: ${{ github.event.inputs.api_level || '34' }}
+  DSH_VERSION: ${{ github.event.inputs.dsh_version || '0.2.2-rc.5' }}
 
 jobs:
-  termux-on-android:
-    name: Install dsh in Termux on Android (x86_64 emulator)
+  plan:
+    name: Plan
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    outputs:
+      modes: ${{ steps.plan.outputs.modes }}
+    steps:
+      - id: plan
+        run: |
+          case "${{ github.event.inputs.mode }}" in
+            patch) echo 'modes=["patch"]' >> "$GITHUB_OUTPUT" ;;
+            full)  echo 'modes=["full"]' >> "$GITHUB_OUTPUT" ;;
+            *)     echo 'modes=["patch","full"]' >> "$GITHUB_OUTPUT" ;;
+          esac
+
+  emulator:
+    name: ${{ matrix.mode }} (api ${{ github.event.inputs.api_level || '34' }}, x86_64)
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ${{ fromJSON(needs.plan.outputs.modes) }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Check KVM
+      - name: Enable KVM
         run: |
-          uname -m
-          grep -m1 -o -E 'vmx|svm|asimd' /proc/cpuinfo || true
-          ls -l /dev/kvm 2>&1 || echo "no /dev/kvm"
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null || true
-          sudo udevadm control --reload-rules || true
-          sudo udevadm trigger --name-type=subsystem --action=add || true
-          sudo chmod 666 /dev/kvm 2>/dev/null || true
-          ls -l /dev/kvm 2>&1 || true
-          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
 
       - name: Free disk space
         run: |
@@ -77,34 +97,45 @@ jobs:
           curl -fL --retry 3 -o ci-apk/termux.apk "$TERMUX_APK_URL"
           ls -l ci-apk/termux.apk
 
-      - name: Boot emulator, install Termux, run installer inside Termux
-        timeout-minutes: 130
+      - name: Boot emulator and run the installer inside Termux
+        uses: reactivecircus/android-emulator-runner@v2
         env:
-          API_LEVEL: ${{ env.API_LEVEL }}
-          EMULATOR_ABI: ${{ env.EMULATOR_ABI }}
-        run: bash .github/termux-ci/run-on-emulator.sh
+          DSH_VERSION: ${{ env.DSH_VERSION }}
+        with:
+          api-level: ${{ env.API_LEVEL }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          avd-name: dshtest
+          ram-size: 6144M
+          heap-size: 1024M
+          emulator-boot-timeout: 900
+          disable-animations: true
+          emulator-options: >-
+            -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics
+            -gpu swiftshader_indirect
+          script: bash .github/termux-ci/run-on-emulator.sh ${{ matrix.mode }}
 
       - name: Publish results to ci-results/ on this branch
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         run: |
           set +e
-          RUN_DIR="ci-results/${GITHUB_RUN_ID}"
+          RUN_DIR="ci-results/${GITHUB_RUN_ID}-${{ matrix.mode }}"
           mkdir -p "$RUN_DIR"
           cp -r ci-logs/. "$RUN_DIR/" 2>/dev/null
-          echo "run=${GITHUB_RUN_ID} sha=${GITHUB_SHA} installer=${INSTALLER_REPO}@${INSTALLER_REF} api=${API_LEVEL} abi=${EMULATOR_ABI}" > "$RUN_DIR/meta.txt"
+          echo "run=${GITHUB_RUN_ID} sha=${GITHUB_SHA} mode=${{ matrix.mode }} dsh=${DSH_VERSION} api=${API_LEVEL} abi=${EMULATOR_ABI}" > "$RUN_DIR/meta.txt"
           git config user.name "termux-ci"
           git config user.email "termux-ci@users.noreply.github.com"
-          git add -f ci-results
-          git commit -qm "ci: termux emulator results for run ${GITHUB_RUN_ID}"
-          git pull -q --rebase origin "$GITHUB_REF_NAME"
-          git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"
-          echo "published to $RUN_DIR"
+          git add -f "$RUN_DIR"
+          git commit -qm "ci: termux emulator results for run ${GITHUB_RUN_ID} (${{ matrix.mode }})" || exit 0
+          git pull -q --rebase origin "$GITHUB_REF_NAME" || true
+          git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME" || echo "could not push results"
           ls -la "$RUN_DIR"
 
-      - name: Upload Termux and emulator logs
+      - name: Upload logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: termux-emulator-logs
+          name: termux-emulator-${{ matrix.mode }}-logs
           path: ci-logs/
           if-no-files-found: warn

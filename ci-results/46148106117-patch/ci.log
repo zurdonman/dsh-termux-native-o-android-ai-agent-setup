@@ -1,0 +1,385 @@
+termux-ci mode=patch Sat Nov 28 13:11:06 UTC 2026
+uname: Linux localhost 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 #1 SMP PREEMPT Mon Apr 17 20:50:58 UTC 2023 x86_64 Android
+android: 14 sdk=34 abi=x86_64 (emulator abi=x86_64)
+termux prefix: /data/data/com.termux/files/usr
+=== STEP: pkg-update (timeout 600s, 13:11:06 UTC) ===
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Testing the available mirrors:
+[*] (10) https://packages-cf.termux.dev/apt/termux-main: ok
+[*] (1) https://linux.domainesia.com/applications/termux/termux-main: ok
+[*] (1) https://termux.niranjan.co/termux-main: ok
+[*] (1) https://mirror.bardia.tech/termux/termux-main: bad
+[*] (1) https://mirrors.saswata.cc/termux/termux-main: bad
+[*] (1) https://mirrors.ravidwivedi.in/termux/termux-main: ok
+[*] (1) https://mirror.textcord.xyz/termux/termux-main: ok
+[*] (1) https://mirrors.krnk.org/apt/termux/termux-main: ok
+[*] (1) https://mirror.rinarin.dev/termux/termux-main: ok
+[*] (1) https://mirror.jeonnam.school/termux/termux-main: ok
+[*] (1) https://mirrors.nguyenhoang.cloud/termux/termux-main: ok
+[*] (1) https://mirrors.cbrx.io/apt/termux/termux-main: ok
+[*] (1) https://tmx.xvx.my.id/apt/termux-main: ok
+[*] (1) https://mirror.albony.in/termux/termux-main: ok
+[*] (1) https://mirror.twds.com.tw/termux/termux-main: ok
+[*] (1) https://mirror.nevacloud.com/applications/termux/termux-main: ok
+[*] (1) https://mirror.meowsmp.net/termux/termux-main: bad
+[*] (1) https://mirror.freedif.org/termux/termux-main: ok
+[*] (1) https://mirrors.in.sahilister.net/termux/termux-main/: ok
+[*] (1) https://mirror.iscas.ac.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.sau.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.sdu.edu.cn/termux/termux-main: ok
+[*] (1) https://mirrors.aliyun.com/termux/termux-main: ok
+[*] (1) https://mirrors.cernet.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.cqupt.edu.cn/termux/termux-main: bad
+[*] (1) https://mirrors.sustech.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.bfsu.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.pku.edu.cn/termux/termux-main/: ok
+[*] (1) https://mirrors.hust.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.tuna.tsinghua.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirror.sjtu.edu.cn/termux/termux-main/: ok
+[*] (1) https://mirror.nyist.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.ustc.edu.cn/termux/termux-main: ok
+[*] (1) https://mirrors.zju.edu.cn/termux/apt/termux-main: ok
+[*] (1) https://mirrors.nju.edu.cn/termux/apt/termux-main: ok
+[*] (4) https://grimler.se/termux/termux-main: ok
+[*] (1) https://mirror.polido.pt/termux/termux-main: bad
+[*] (1) https://termux.3san.dev/termux/termux-main: ok
+[*] (1) https://mirrors.medzik.dev/termux/termux-main: bad
+[*] (1) https://mirror.accum.se/mirror/termux.dev/termux-main: ok
+[*] (1) https://mirror.mwt.me/termux/main: ok
+[*] (1) https://ro.mirror.flokinet.net/termux/termux-main: ok
+[*] (1) https://md.mirrors.hacktegic.com/termux/termux-main: bad
+[*] (1) https://is.mirror.flokinet.net/termux/termux-main: bad
+[*] (1) https://mirror.termux.dev/termux-main: bad
+[*] (1) https://termux.mentality.rip/termux-main: bad
+[*] (1) https://nl.mirror.flokinet.net/termux/termux-main: bad
+[*] (1) https://termux.cdn.lumito.net/termux-main: bad
+[*] (1) https://mirror.leitecastro.com/termux/termux-main: ok
+[*] (1) https://mirror.bouwhuis.network/termux/termux-main: ok
+[*] (1) https://termux.librehat.com/apt/termux-main: ok
+[*] (1) https://mirror.autkin.net/termux/termux-main: ok
+[*] (1) https://mirror.sunred.org/termux/termux-main: ok
+[*] (1) https://packages.termux.dev/apt/termux-main: ok
+[*] (1) https://ftp.agdsn.de/termux/termux-main: ok
+[*] (1) https://ftp.fau.de/termux/termux-main: ok
+[*] (1) https://mirrors.cfe.re/termux/termux-main: bad
+[*] (1) https://mirrors.de.sahilister.net/termux/termux-main: ok
+[*] (1) https://gnlug.org/pub/termux/termux-main: ok
+[*] (1) https://mirror.mwt.me/termux/main: ok
+[*] (1) https://mirror.quantum5.ca/termux/termux-main: ok
+[*] (1) https://mirrors.utermux.dev/termux/termux-main: ok
+[*] (1) https://plug-mirror.rcac.purdue.edu/termux/termux-main: ok
+[*] (1) https://mirror.vern.cc/termux/termux-main: bad
+[*] (1) https://dl.kcubeterm.com/termux-main: bad
+[*] (1) https://termux.danyael.xyz/termux/termux-main: ok
+[*] (1) https://mirror.csclub.uwaterloo.ca/termux/termux-main: ok
+[*] (1) https://mirror.fcix.net/termux/termux-main: ok
+[*] (1) https://mirrors.middlendian.com/termux/termux-main: ok
+[*] (1) https://repository.su/termux/termux-main/: ok
+[*] (1) http://mirror.mephi.ru/termux/termux-main: ok
+Picking mirror: (19) /data/data/com.termux/files/usr/etc/termux/mirrors/asia/tmx.xvx.my.id
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 https://flock.germanium.my.id/apt/termux-main stable InRelease [14.0 kB]
+Get:2 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 Packages [591 kB]
+Fetched 605 kB in 3s (209 kB/s)
+Reading package lists...
+Building dependency tree...
+74 packages can be upgraded. Run 'apt list --upgradable' to see them.
+[pkg-update] PASS rc=0
+=== STEP: pkg-upgrade (timeout 1800s, 13:11:38 UTC) ===
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://tmx.xvx.my.id/apt/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://flock.germanium.my.id/apt/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+74 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Calculating upgrade...
+The following NEW packages will be installed:
+  attr libacl libandroid-posix-semaphore libffi libmagic libngtcp2 libtasn1
+  p11-kit
+The following packages will be upgraded:
+  apt bash bzip2 ca-certificates command-not-found coreutils curl dash
+  debianutils dialog diffutils dos2unix dpkg ed findutils gawk gpgv grep gzip
+  inetutils less libandroid-glob libandroid-selinux libandroid-support
+  libassuan libbz2 libc++ libcap-ng libcurl libevent libgcrypt libgmp
+  libgnutls libgpg-error libiconv libidn2 liblz4 liblzma libmd libmpfr
+  libnettle libnghttp2 libnghttp3 libnpth libsmartcols libssh2 libtirpc
+  libunbound libunistring lsof nano ncurses net-tools openssl patch pcre2
+  procps psmisc readline sed tar termux-am termux-am-socket termux-core
+  termux-exec termux-keyring termux-licenses termux-tools unzip util-linux
+  xxhash xz-utils zlib zstd
+74 upgraded, 8 newly installed, 0 to remove and 0 not upgraded.
+Need to get 23.3 MB of archives.
+After this operation, 21.1 MB of additional disk space will be used.
+Get:1 https://tmx.xvx.my.id/apt/termux-main stable/main x86_64 libc++ x86_64 30 [368 kB]
+Get:2 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 ca-certificates all 1:2026.11.05-1 [110 kB]
+Get:3 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 zlib x86_64 1.4 [74.2 kB]
+Get:4 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 openssl x86_64 1:3.6.5 [2164 kB]
+Get:5 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 pcre2 x86_64 10.49 [1062 kB]
+Get:6 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libandroid-selinux x86_64 14.0.0.11-2 [63.2 kB]
+Get:7 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libiconv x86_64 1.19.1 [565 kB]
+Get:8 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libandroid-support x86_64 29-1 [11.0 kB]
+Get:9 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libgmp x86_64 6.3.0-2 [348 kB]
+Get:10 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 coreutils x86_64 9.12 [868 kB]
+Get:11 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libbz2 x86_64 1.0.8-8 [27.6 kB]
+Get:12 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 bzip2 x86_64 1.0.8-8 [26.9 kB]
+Get:13 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 diffutils x86_64 3.12-2 [173 kB]
+Get:14 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 gzip x86_64 1.15 [81.4 kB]
+Get:15 https://tmx.xvx.my.id/apt/termux-main stable/main x86_64 ncurses x86_64 6.6.20260307+really6.5.20250830 [570 kB]
+Get:16 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 less x86_64 710 [150 kB]
+Get:17 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 liblzma x86_64 5.8.4 [199 kB]
+Get:18 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 xz-utils x86_64 5.8.4 [72.3 kB]
+Get:19 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libmd x86_64 1.3.0 [51.3 kB]
+Get:20 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 attr x86_64 2.6.0 [56.9 kB]
+Get:21 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libacl x86_64 2.4.0 [126 kB]
+Get:22 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libandroid-glob x86_64 0.6-3 [7256 B]
+Get:23 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 tar x86_64 1.35-3 [360 kB]
+Get:24 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 zstd x86_64 1.6.0 [393 kB]
+Get:25 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 dpkg x86_64 1.22.6-5 [317 kB]
+Get:26 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 findutils x86_64 4.11.0 [271 kB]
+Get:27 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libgpg-error x86_64 1.61 [124 kB]
+Get:28 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libassuan x86_64 3.0.2-1 [75.1 kB]
+Get:29 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libgcrypt x86_64 1.12.4 [490 kB]
+Get:30 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libnpth x86_64 1.8 [11.3 kB]
+Get:31 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 gpgv x86_64 2.5.24 [215 kB]
+Get:32 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 grep x86_64 3.12-3 [136 kB]
+Get:33 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libtasn1 x86_64 4.21.0 [104 kB]
+Get:34 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libffi x86_64 3.8.2 [39.4 kB]
+Get:35 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 p11-kit x86_64 0.26.6 [584 kB]
+Get:36 https://tmx.xvx.my.id/apt/termux-main stable/main x86_64 libnettle x86_64 4.0+really3.10.2 [401 kB]
+Get:37 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libunistring x86_64 1.5 [583 kB]
+Get:38 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libidn2 x86_64 2.3.8-1 [106 kB]
+Get:39 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libngtcp2 x86_64 1.26.0 [193 kB]
+Get:40 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libevent x86_64 2.1.13 [216 kB]
+Get:41 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libnghttp2 x86_64 1.71.0 [98.8 kB]
+Get:42 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libunbound x86_64 1.26.2 [426 kB]
+Get:43 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libgnutls x86_64 3.8.14 [844 kB]
+Get:44 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 liblz4 x86_64 1.11.1 [108 kB]
+Get:45 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 sed x86_64 4.10 [130 kB]
+Get:46 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libnghttp3 x86_64 1.19.0 [73.2 kB]
+Get:47 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libssh2 x86_64 1.11.1-2 [223 kB]
+Get:48 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libcurl x86_64 8.23.0 [1085 kB]
+Get:49 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 curl x86_64 8.23.0 [254 kB]
+Get:50 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 dash x86_64 0.5.13.6 [73.6 kB]
+Get:51 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libmpfr x86_64 4.2.2 [301 kB]
+Get:52 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 readline x86_64 8.3.6 [302 kB]
+Get:53 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 gawk x86_64 5.4.2 [952 kB]
+Get:54 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 procps x86_64 4.0.7-2 [233 kB]
+Get:55 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 psmisc x86_64 23.7-1 [40.9 kB]
+Get:56 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 termux-am all 0.8.1 [576 kB]
+Get:57 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 termux-am-socket x86_64 1.5.0-1 [16.5 kB]
+Get:58 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 termux-core x86_64 0.4.0-1 [220 kB]
+Get:59 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 termux-exec x86_64 1:2.5.0-1 [330 kB]
+Get:60 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libandroid-posix-semaphore x86_64 0.1-4 [3984 B]
+Get:61 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libsmartcols x86_64 2.42.4 [111 kB]
+Get:62 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libcap-ng x86_64 2:0.9.6 [58.5 kB]
+Get:63 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 util-linux x86_64 2.42.4 [822 kB]
+Get:64 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 dialog x86_64 1.3-20260721-0 [109 kB]
+Get:65 https://tmx.xvx.my.id/apt/termux-main stable/main x86_64 termux-tools x86_64 1.46.0+really1.45.0-1 [33.5 kB]
+Get:66 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 termux-keyring all 3.14 [45.0 kB]
+Get:67 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 termux-licenses all 2.2 [52.3 kB]
+Get:68 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 xxhash x86_64 0.8.4 [82.3 kB]
+Get:69 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 apt x86_64 2.8.4 [1180 kB]
+Get:70 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 bash x86_64 5.3.20 [990 kB]
+Get:71 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 command-not-found x86_64 3.5.0-21 [118 kB]
+Get:72 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 debianutils x86_64 5.24 [17.6 kB]
+Get:73 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 dos2unix x86_64 7.5.7 [67.4 kB]
+Get:74 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 ed x86_64 1.22.6 [44.5 kB]
+Get:75 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 inetutils x86_64 2.8-1 [251 kB]
+Get:76 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libmagic x86_64 5.48-3 [401 kB]
+Get:77 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libtirpc x86_64 1.3.8 [127 kB]
+Get:78 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 lsof x86_64 4.99.7 [131 kB]
+Get:79 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 nano x86_64 9.3 [256 kB]
+Get:80 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 net-tools x86_64 2.10.0-2 [120 kB]
+Get:81 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 patch x86_64 2.8.1 [78.9 kB]
+Get:82 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 unzip x86_64 6.0-11 [117 kB]
+Fetched 23.3 MB in 11s (2138 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4473 files and directories currently installed.)
+Preparing to unpack .../libc++_30_x86%5f64.deb ...
+Unpacking libc++ (30) over (27c) ...
+Setting up libc++ (30) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4473 files and directories currently installed.)
+Preparing to unpack .../ca-certificates_1%3a2026.11.05-1_all.deb ...
+Unpacking ca-certificates (1:2026.11.05-1) over (1:2025.02.25) ...
+Setting up ca-certificates (1:2026.11.05-1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4473 files and directories currently installed.)
+Preparing to unpack .../archives/zlib_1.4_x86%5f64.deb ...
+Unpacking zlib (1.4) over (1.3.1) ...
+Setting up zlib (1.4) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4473 files and directories currently installed.)
+Preparing to unpack .../openssl_1%3a3.6.5_x86%5f64.deb ...
+Unpacking openssl (1:3.6.5) over (1:3.4.1) ...
+Setting up openssl (1:3.6.5) ...
+
+Configuration file '/data/data/com.termux/files/usr/etc/tls/openssl.cnf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** openssl.cnf (Y/I/N/O/D/Z) [default=N] ? dpkg: error processing package openssl (--configure):
+ end of file on stdin at conffile prompt
+Errors were encountered while processing:
+ openssl
+E: Sub-process /data/data/com.termux/files/usr/bin/dpkg returned an error code (1)
+[pkg-upgrade] FAIL rc=100
+=== STEP: pkg-base (timeout 900s, 13:11:52 UTC) ===
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://tmx.xvx.my.id/apt/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://flock.germanium.my.id/apt/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+70 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  attr krb5 ldns libacl libcurl libdb libedit libexpat libngtcp2
+  libresolv-wrapper openssh openssh-sftp-server termux-auth
+Suggested packages:
+  perl termux-services
+The following NEW packages will be installed:
+  attr git krb5 ldns libacl libdb libedit libexpat libngtcp2 libresolv-wrapper
+  openssh openssh-sftp-server termux-auth
+The following packages will be upgraded:
+  curl libcurl tar
+3 upgraded, 13 newly installed, 0 to remove and 67 not upgraded.
+1 not fully installed or removed.
+Need to get 7758 kB/9833 kB of archives.
+After this operation, 44.6 MB of additional disk space will be used.
+Get:1 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libexpat x86_64 2.11.0 [113 kB]
+Get:2 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 git x86_64 2.56.1 [4655 kB]
+Get:3 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libresolv-wrapper x86_64 1.1.8 [11.9 kB]
+Get:4 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libdb x86_64 18.1.40-6 [535 kB]
+Get:5 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 krb5 x86_64 1.22.3 [964 kB]
+Get:6 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 ldns x86_64 1.9.2 [317 kB]
+Get:7 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libedit x86_64 20260512-3.1-0 [84.1 kB]
+Get:8 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 openssh-sftp-server x86_64 10.6p2 [58.4 kB]
+Get:9 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 termux-auth x86_64 1.5.0-1 [7112 B]
+Get:10 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 openssh x86_64 10.6p2 [1012 kB]
+Fetched 7758 kB in 2s (3116 kB/s)
+Setting up openssl (1:3.6.5) ...
+
+Configuration file '/data/data/com.termux/files/usr/etc/tls/openssl.cnf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** openssl.cnf (Y/I/N/O/D/Z) [default=N] ? dpkg: error processing package openssl (--configure):
+ end of file on stdin at conffile prompt
+Errors were encountered while processing:
+ openssl
+E: Sub-process /data/data/com.termux/files/usr/bin/dpkg returned an error code (1)
+[pkg-base] FAIL rc=100
+=== STEP: pkg-node (timeout 900s, 13:11:56 UTC) ===
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://tmx.xvx.my.id/apt/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://flock.germanium.my.id/apt/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+70 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  c-ares libffi libicu libsqlite npm
+Suggested packages:
+  clang make pkg-config python
+The following NEW packages will be installed:
+  c-ares libffi libicu libsqlite nodejs npm
+0 upgraded, 6 newly installed, 0 to remove and 70 not upgraded.
+1 not fully installed or removed.
+Need to get 24.7 MB/24.8 MB of archives.
+After this operation, 121 MB of additional disk space will be used.
+Get:1 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 c-ares x86_64 1.34.9 [211 kB]
+Get:2 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libicu x86_64 79.1 [10.4 MB]
+Get:3 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 libsqlite x86_64 3.54.1-1 [815 kB]
+Get:4 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 nodejs x86_64 26.13.1 [11.2 MB]
+Get:5 https://flock.germanium.my.id/apt/termux-main stable/main x86_64 npm all 12.2.3 [2073 kB]
+Fetched 24.7 MB in 3s (8588 kB/s)
+Setting up openssl (1:3.6.5) ...
+
+Configuration file '/data/data/com.termux/files/usr/etc/tls/openssl.cnf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** openssl.cnf (Y/I/N/O/D/Z) [default=N] ? dpkg: error processing package openssl (--configure):
+ end of file on stdin at conffile prompt
+Errors were encountered while processing:
+ openssl
+E: Sub-process /data/data/com.termux/files/usr/bin/dpkg returned an error code (1)
+[pkg-node] FAIL rc=100
+node is installed but cannot run; reinstalling libc++ and nodejs
+=== STEP: pkg-node-repair (timeout 900s, 13:12:02 UTC) ===
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://tmx.xvx.my.id/apt/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://flock.germanium.my.id/apt/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+70 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  c-ares libffi libicu libngtcp2 libsqlite npm
+Suggested packages:
+  clang make pkg-config python
+The following NEW packages will be installed:
+  c-ares libffi libicu libngtcp2 libsqlite nodejs npm
+The following packages will be upgraded:
+  curl libcurl
+2 upgraded, 7 newly installed, 2 reinstalled, 0 to remove and 68 not upgraded.
+1 not fully installed or removed.
+Need to get 0 B/26.7 MB of archives.
+After this operation, 123 MB of additional disk space will be used.
+E: Internal Error, No file name for openssl:x86_64
+[pkg-node-repair] FAIL rc=100
+node still broken:
+/data/data/com.termux/files/home/ci/termux-ci.sh: line 84: node: command not found
+[node-broken] FAIL node cannot run (libc++/openssl mismatch)

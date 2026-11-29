@@ -1,0 +1,352 @@
+[host 13:17:19] mode=full abi=x86_64 repo=zurdonman/dsh-termux-native-o-android-ai-agent-setup@arena/d8ed6281-dsh-termux-native-o-android-ai
+[host 13:17:19] device: 14 (sdk 34), abi x86_64
+[host 13:17:19] installing Termux
+[host 13:17:25] waiting for the Termux bootstrap (first launch extracts it)
+[host 13:17:45] bootstrap ready after 30s
+[host 13:17:45] running termux-ci.sh full inside Termux
+termux-ci mode=full Sat Nov 28 13:17:45 UTC 2026
+uname: Linux localhost 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 #1 SMP PREEMPT Mon Apr 17 20:50:58 UTC 2023 x86_64 Android
+android: 14 sdk=34 abi=x86_64 (emulator abi=x86_64)
+termux prefix: /data/data/com.termux/files/usr
+=== STEP: pkg-update (timeout 600s, 13:17:45 UTC) ===
+=== STEP: pkg-upgrade (timeout 1800s, 13:18:18 UTC) ===
+=== STEP: pkg-base (timeout 900s, 13:18:35 UTC) ===
+=== STEP: pkg-node (timeout 900s, 13:18:42 UTC) ===
+node: v26.13.1 npm: 12.2.3
+=== STEP: fetch repo (https://codeload.github.com/zurdonman/dsh-termux-native-o-android-ai-agent-setup/tar.gz/refs/heads/arena/d8ed6281-dsh-termux-native-o-android-ai) ===
+curl attempt 1
+=== STEP: install-termux.sh (this is the long one) ===
+
+[1;36m==> 1/6 Base packages[0m
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://ftp.fau.de/termux/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://ftp.fau.de/termux/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+All packages are up to date.
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://ftp.fau.de/termux/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://ftp.fau.de/termux/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+All packages are up to date.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+No mirror or mirror group selected. You might want to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+[*] https://ftp.fau.de/termux/termux-main: ok
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 https://ftp.fau.de/termux/termux-main stable InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+All packages are up to date.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+git is already the newest version (2.56.1).
+curl is already the newest version (8.23.0).
+tar is already the newest version (1.35-3).
+nodejs is already the newest version (26.13.1).
+The following additional packages will be installed:
+  clang gdbm glib libcompiler-rt libcrypt libllvm libxml2 lld llvm make
+  ncurses-ui-libs ndk-sysroot pkg-config python-ensurepip-wheels python-pip
+Suggested packages:
+  python-tkinter
+The following NEW packages will be installed:
+  clang gdbm glib libcompiler-rt libcrypt libllvm libxml2 lld llvm make
+  ncurses-ui-libs ndk-sysroot pkg-config python python-ensurepip-wheels
+  python-pip
+0 upgraded, 16 newly installed, 0 to remove and 0 not upgraded.
+Need to get 103 MB of archives.
+After this operation, 596 MB of additional disk space will be used.
+Get:1 https://ftp.fau.de/termux/termux-main stable/main x86_64 libcompiler-rt x86_64 21.1.8-3 [3104 kB]
+Get:2 https://ftp.fau.de/termux/termux-main stable/main x86_64 libxml2 x86_64 2.15.4-1 [470 kB]
+Get:3 https://ftp.fau.de/termux/termux-main stable/main x86_64 libllvm x86_64 21.1.8-3 [33.8 MB]
+Get:4 https://ftp.fau.de/termux/termux-main stable/main x86_64 lld x86_64 21.1.8-3 [3091 kB]
+Get:5 https://ftp.fau.de/termux/termux-main stable/main x86_64 llvm x86_64 21.1.8-3 [16.7 MB]
+Get:6 https://ftp.fau.de/termux/termux-main stable/main x86_64 ndk-sysroot x86_64 30 [1996 kB]
+Get:7 https://ftp.fau.de/termux/termux-main stable/main x86_64 clang x86_64 21.1.8-3 [33.2 MB]
+Get:8 https://ftp.fau.de/termux/termux-main stable/main x86_64 gdbm x86_64 1.26-1 [155 kB]
+Get:9 https://ftp.fau.de/termux/termux-main stable/main x86_64 libcrypt x86_64 0.2-6 [8808 B]
+Get:10 https://ftp.fau.de/termux/termux-main stable/main x86_64 ncurses-ui-libs x86_64 6.6.20260307+really6.5.20250830 [35.6 kB]
+Get:11 https://ftp.fau.de/termux/termux-main stable/main x86_64 python x86_64 3.14.10 [5149 kB]
+Get:12 https://ftp.fau.de/termux/termux-main stable/main x86_64 glib x86_64 2.90.2 [2641 kB]
+Get:13 https://ftp.fau.de/termux/termux-main stable/main x86_64 make x86_64 4.4.1-1 [248 kB]
+Get:14 https://ftp.fau.de/termux/termux-main stable/main x86_64 pkg-config x86_64 0.29.2-3 [33.5 kB]
+Get:15 https://ftp.fau.de/termux/termux-main stable/main x86_64 python-ensurepip-wheels all 3.14.10 [1741 kB]
+Get:16 https://ftp.fau.de/termux/termux-main stable/main x86_64 python-pip all 26.3-1 [1122 kB]
+Fetched 103 MB in 7s (14.3 MB/s)
+Selecting previously unselected package libcompiler-rt.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9170 files and directories currently installed.)
+Preparing to unpack .../00-libcompiler-rt_21.1.8-3_x86%5f64.deb ...
+Unpacking libcompiler-rt (21.1.8-3) ...
+Selecting previously unselected package libxml2.
+Preparing to unpack .../01-libxml2_2.15.4-1_x86%5f64.deb ...
+Unpacking libxml2 (2.15.4-1) ...
+Selecting previously unselected package libllvm.
+Preparing to unpack .../02-libllvm_21.1.8-3_x86%5f64.deb ...
+Unpacking libllvm (21.1.8-3) ...
+Selecting previously unselected package lld.
+Preparing to unpack .../03-lld_21.1.8-3_x86%5f64.deb ...
+Unpacking lld (21.1.8-3) ...
+Selecting previously unselected package llvm.
+Preparing to unpack .../04-llvm_21.1.8-3_x86%5f64.deb ...
+Unpacking llvm (21.1.8-3) ...
+Selecting previously unselected package ndk-sysroot.
+Preparing to unpack .../05-ndk-sysroot_30_x86%5f64.deb ...
+Unpacking ndk-sysroot (30) ...
+Selecting previously unselected package clang.
+Preparing to unpack .../06-clang_21.1.8-3_x86%5f64.deb ...
+Unpacking clang (21.1.8-3) ...
+Selecting previously unselected package gdbm.
+Preparing to unpack .../07-gdbm_1.26-1_x86%5f64.deb ...
+Unpacking gdbm (1.26-1) ...
+Selecting previously unselected package libcrypt.
+Preparing to unpack .../08-libcrypt_0.2-6_x86%5f64.deb ...
+Unpacking libcrypt (0.2-6) ...
+Selecting previously unselected package ncurses-ui-libs.
+Preparing to unpack .../09-ncurses-ui-libs_6.6.20260307+really6.5.20250830_x86%5f64.deb ...
+Unpacking ncurses-ui-libs (6.6.20260307+really6.5.20250830) ...
+Selecting previously unselected package python.
+Preparing to unpack .../10-python_3.14.10_x86%5f64.deb ...
+Unpacking python (3.14.10) ...
+Selecting previously unselected package glib.
+Preparing to unpack .../11-glib_2.90.2_x86%5f64.deb ...
+Unpacking glib (2.90.2) ...
+Selecting previously unselected package make.
+Preparing to unpack .../12-make_4.4.1-1_x86%5f64.deb ...
+Unpacking make (4.4.1-1) ...
+Selecting previously unselected package pkg-config.
+Preparing to unpack .../13-pkg-config_0.29.2-3_x86%5f64.deb ...
+Unpacking pkg-config (0.29.2-3) ...
+Selecting previously unselected package python-ensurepip-wheels.
+Preparing to unpack .../14-python-ensurepip-wheels_3.14.10_all.deb ...
+Unpacking python-ensurepip-wheels (3.14.10) ...
+Selecting previously unselected package python-pip.
+Preparing to unpack .../15-python-pip_26.3-1_all.deb ...
+Unpacking python-pip (26.3-1) ...
+Setting up gdbm (1.26-1) ...
+Setting up ndk-sysroot (30) ...
+Setting up libcrypt (0.2-6) ...
+Setting up ncurses-ui-libs (6.6.20260307+really6.5.20250830) ...
+Setting up make (4.4.1-1) ...
+Setting up libcompiler-rt (21.1.8-3) ...
+Setting up python (3.14.10) ...
+Setting up libxml2 (2.15.4-1) ...
+Setting up python-ensurepip-wheels (3.14.10) ...
+Setting up python-pip (26.3-1) ...
+pip setup...
+Writing to /data/data/com.termux/files/usr/etc/pip.conf
+Setting up libllvm (21.1.8-3) ...
+Setting up glib (2.90.2) ...
+No schema files found: doing nothing.
+Setting up lld (21.1.8-3) ...
+Setting up pkg-config (0.29.2-3) ...
+Setting up llvm (21.1.8-3) ...
+Setting up clang (21.1.8-3) ...
+    node v26.13.1 npm 12.2.3
+
+[1;36m==> 2/6 node-gyp fix[0m
+fix-node-gyp: patched /data/data/com.termux/files/usr/lib/node_modules/npm/node_modules/node-gyp/lib/create-config-gypi.js
+
+[1;36m==> 3/6 dsh 0.2.2-rc.5 (lilyco-42/dsh-termux installer, commit 36b7cc8)[0m
+    native target: x86_64-unknown-linux-android30
+[1;36m[1/9][0m Installing prerequisites...
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+[1;36m[2/9][0m Patching node-gyp (drop bogus OS=android)...
+    node-gyp already patched, skipping.
+[1;36m[3/9][0m Installing @deepseek-ai/dsh (native modules will be compiled)...
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 664 packages in 2m
+npm warn install-scripts 4 packages had install scripts blocked because they are not covered by allowScripts:
+npm warn install-scripts   @deepseek-ai/dsh-subprocess-local@0.2.2-rc.5 (postinstall: node scripts/ensure-spawn-helper.mjs)
+npm warn install-scripts   koffi@3.1.1 (install: node ./cnoke.cjs -P . -D src/koffi --prebuild --release)
+npm warn install-scripts   node-pty@1.2.0-beta.15 (install: node scripts/prebuild.js || node-gyp rebuild; postinstall: node scripts/post-install.js)
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,protobufjs` to allow these scripts once, or `npm config set allow-scripts=@deepseek-ai/dsh-subprocess-local,koffi,node-pty,protobufjs --location=user` to allow them for all global installs.
+[1;36m[4/9][0m Building sharp against system libvips...
+gyp info it worked if it ends with ok
+gyp info using node-gyp@13.0.0
+gyp info using node@26.13.1 | android | x64
+gyp info chdir src
+gyp info find Python using Python version 3.14.10 found at "/data/data/com.termux/files/usr/bin/python3"
+gyp info spawn /data/data/com.termux/files/usr/bin/python3
+gyp info spawn args [
+gyp info spawn args '/data/data/com.termux/files/usr/lib/node_modules/npm/node_modules/node-gyp/gyp/gyp_main.py',
+gyp info spawn args 'binding.gyp',
+gyp info spawn args '-f',
+gyp info spawn args 'make',
+gyp info spawn args '-I',
+gyp info spawn args '/data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/sharp/src/build/config.gypi',
+gyp info spawn args '-I',
+gyp info spawn args '/data/data/com.termux/files/usr/lib/node_modules/npm/node_modules/node-gyp/addon.gypi',
+gyp info spawn args '-I',
+gyp info spawn args '/data/data/com.termux/files/usr/include/node/common.gypi',
+gyp info spawn args '-Dlibrary=shared_library',
+gyp info spawn args '-Dvisibility=default',
+gyp info spawn args '-Dnode_root_dir=/data/data/com.termux/files/usr',
+gyp info spawn args '-Dnode_gyp_dir=/data/data/com.termux/files/usr/lib/node_modules/npm/node_modules/node-gyp',
+gyp info spawn args '-Dnode_lib_file=/data/data/com.termux/files/usr/$(Configuration)/node.lib',
+gyp info spawn args '-Dmodule_root_dir=/data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/sharp/src',
+gyp info spawn args '-Dnode_engine=v8',
+gyp info spawn args '--depth=.',
+gyp info spawn args '--no-parallel',
+gyp info spawn args '--generator-output',
+gyp info spawn args 'build',
+gyp info spawn args '-Goutput_dir=.'
+gyp info spawn args ]
+gyp info spawn make
+gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+In file included from <built-in>:484:
+<command line>:16:9: warning: '_GLIBCXX_USE_CXX11_ABI' macro redefined [-Wmacro-redefined]
+   16 | #define _GLIBCXX_USE_CXX11_ABI 0
+      |         ^
+<command line>:5:9: note: previous definition is here
+    5 | #define _GLIBCXX_USE_CXX11_ABI 1
+      |         ^
+1 warning generated.
+gyp info ok 
+[1;36m[5/9][0m Patching session persistence (hard link -> rename)...
+    patched /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/index.js
+[1;36m[6/9][0m Patching attachment store (durability walk + hard link fallback)...
+    patched /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-attachment-local/lib/index.js
+[1;36m[7/9][0m Fixing shebang (node --expose-internals)...
+    shebang set: /data/data/com.termux/files/usr/bin/node --expose-internals
+[1;36m[8/9][0m Patching file publication (hard link -> rename fallback)...
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+AssertionError: patch anchor not found (0 matches); dsh may have changed
+[1;33mwarning:[0m the upstream installer stopped at its own patch steps (it matches dsh
+[1;33mwarning:[0m source text exactly and dsh changed). dsh itself is installed; this
+[1;33mwarning:[0m repository's patches are applied below instead.
+
+[1;36m==> 4/6 pnpm (used by dsh to install plugins)[0m
+
+added 2 packages in 5s
+npm warn install-scripts 1 package had install scripts blocked because they are not covered by allowScripts:
+npm warn install-scripts   pnpm@12.23.0 (preinstall: node install.js; postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=pnpm` to allow these scripts once, or `npm config set allow-scripts=pnpm --location=user` to allow them for all global installs.
+
+[1;36m==> 5/6 Android fixes[0m
+patch-dsh: dsh 0.2.2-rc.5 at /data/data/com.termux/files/usr/lib/node_modules/@deepseek-ai/dsh
+  error    session     session: patched file is not valid JavaScript (error: expected absolute path: "--check")
+  already  attachment  dsh-attachment-local
+  error    fsLocal     fsLocal: patched file is not valid JavaScript (error: expected absolute path: "--check")
+  already  shebang     dsh
+
+[1;31merror:[0m patch-dsh.mjs failed (see messages above).
+=== STEP: dsh-version (timeout 120s, 13:21:49 UTC) ===
+=== STEP: dsh web ===
+=== STEP: checks.mjs ===
+node-version PASS v26.13.1 platform=android arch=x64
+node-engine PASS requires >=24.9.0, running v26.13.1
+node-pty-spawn FAIL Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/android-x64: Error: Cannot find module './prebuilds/android-x64/pty.node'
+koffi-libc-call FAIL Cannot find the native Koffi module; did you bundle it correctly?
+sharp-render PASS png_bytes=94
+ripgrep-resolve FAIL Could not find @vscode/ripgrep-android-x64. Ensure optionalDependencies are installed for this platform (android-x64).
+ripgrep-run FAIL rgPath unavailable (see ripgrep-resolve)
+hardlink-semantics PASS link() refused (EACCES): rename fallback required
+dsh-patches FAIL session: session: patched file is not valid JavaScript (error: expected absolute path: "--check"); attachment: attachment: patched file is not valid JavaScript (error: expected absolute path: "--check"); fsLocal: fsLocal: patched file is not valid JavaScript (error: expected absolute path: "--check"); shebang: shebang: patched file is not valid JavaScript (error: expected absolute path: "--check")
+fs-create-file FAIL cannot write "created.txt": EACCES: permission denied, link '/data/data/com.termux/files/usr/tmp/dsh-check-fs-0b94QK/.created.txt.11160.2744e709-9709-4e75-a8d8-b40e3a5f7214.tmpdir/created.txt.tmp' -> '/data/data/com.termux/files/usr/tmp/dsh-check-fs-0b94QK/created.txt'
+=== DONE Sat Nov 28 13:21:51 UTC 2026 ===
+--- summary ---
+[pkg-update] PASS rc=0
+[pkg-upgrade] PASS rc=0
+[pkg-base] PASS rc=0
+[pkg-node] PASS rc=0
+[node-ok] PASS v26.13.1
+[repo-fetch] PASS branch tarball
+[install-adaptation] INFO NDK target aarch64 -> x86_64 (emulator only, not a phone test)
+[installer] PASS install-termux.sh rc=0
+[dsh-version] PASS rc=0
+[dsh-web] PASS http=000000 on 127.0.0.1:3080
+node-version PASS v26.13.1 platform=android arch=x64
+node-engine PASS requires >=24.9.0, running v26.13.1
+node-pty-spawn FAIL Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/android-x64: Error: Cannot find module './prebuilds/android-x64/pty.node'
+koffi-libc-call FAIL Cannot find the native Koffi module; did you bundle it correctly?
+sharp-render PASS png_bytes=94
+ripgrep-resolve FAIL Could not find @vscode/ripgrep-android-x64. Ensure optionalDependencies are installed for this platform (android-x64).
+ripgrep-run FAIL rgPath unavailable (see ripgrep-resolve)
+hardlink-semantics PASS link() refused (EACCES): rename fallback required
+dsh-patches FAIL session: session: patched file is not valid JavaScript (error: expected absolute path: "--check"); attachment: attachment: patched file is not valid JavaScript (error: expected absolute path: "--check"); fsLocal: fsLocal: patched file is not valid JavaScript (error: expected absolute path: "--check"); shebang: shebang: patched file is not valid JavaScript (error: expected absolute path: "--check")
+fs-create-file FAIL cannot write "created.txt": EACCES: permission denied, link '/data/data/com.termux/files/usr/tmp/dsh-check-fs-0b94QK/.created.txt.11160.2744e709-9709-4e75-a8d8-b40e3a5f7214.tmpdir/created.txt.tmp' -> '/data/data/com.termux/files/usr/tmp/dsh-check-fs-0b94QK/created.txt'
+[host 13:21:51] termux-ci.sh exit code: 0
+[host 13:21:51] there are failing steps (see summary.txt / ci.log)

@@ -1,0 +1,6 @@
+[pkg-update] PASS rc=0
+[pkg-upgrade] FAIL rc=100
+[pkg-base] FAIL rc=100
+[pkg-node] FAIL rc=100
+[pkg-node-repair] FAIL rc=100
+[node-broken] FAIL node cannot run (libc++/openssl mismatch)

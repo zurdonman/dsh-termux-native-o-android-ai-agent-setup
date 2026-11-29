@@ -1,0 +1,3 @@
+[pkg-update] PASS rc=0
+[pkg-base] PASS rc=0
+[repo-fetch] FAIL could not download https://codeload.github.com/zurdonman/dsh-termux-native-o-android-ai-agent-setup/tar.gz/refs/heads/arena/d8ed6281-dsh-termux-native-o-android-ai
