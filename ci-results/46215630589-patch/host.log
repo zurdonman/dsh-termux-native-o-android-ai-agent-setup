@@ -1,0 +1,5 @@
+[host 02:26:11] mode=patch abi=x86_64 repo=zurdonman/dsh-termux-native-o-android-ai-agent-setup@main
+[host 02:26:11] device: 14 (sdk 34), abi x86_64
+[host 02:26:11] installing Termux
+[host 02:26:17] waiting for the Termux bootstrap (first launch extracts it)
+[host 02:41:20] FAIL: Termux bootstrap never appeared (run-as or bootstrap problem)

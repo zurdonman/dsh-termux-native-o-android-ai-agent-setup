@@ -1,0 +1,2 @@
+[host] termux-install PASS
+[host] host-FAIL Termux bootstrap never appeared (run-as or bootstrap problem)
